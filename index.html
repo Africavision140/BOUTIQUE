@@ -2,7 +2,7 @@
 <!--
 =========================================================================
   AFRICA VISION — MARKETPLACE
-  VERSION : v2026.08.20-d
+  VERSION : v2026.08.26-a
 =========================================================================
 
   ⚠️ À LIRE AVANT TOUTE MODIFICATION (humain ou assistant IA)
@@ -579,6 +579,12 @@ html[dir="rtl"] aside.drawer.drawer-menu.open{transform:translateX(0)}
 .field input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:360px){.field-row{grid-template-columns:1fr}}
+/* Prix + devise cote a cote (formulaires vendeur et admin) */
+.prix-ligne{display:flex;gap:8px;align-items:stretch}
+.prix-ligne input{flex:1;min-width:0}
+.prix-ligne select{flex:none;width:120px;padding:11px 8px;border:1px solid var(--line);border-radius:3px;font-size:13px;font-family:inherit;background:#fff;color:var(--text-dark)}
+.prix-ligne select:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+@media(max-width:360px){.prix-ligne select{width:104px}}
 
 /* Sélecteur de pays avec recherche */
 .country-picker{position:relative}
@@ -1075,6 +1081,109 @@ const CURRENCIES = {
   FCFA: {label:'FCFA',     symbol:'FCFA', rate:655.957,  decimals:0, before:false},
 };
 let currentCurrency = 'EUR';
+
+/* =====================================================================
+   DEVISE DE SAISIE DES PRIX  (chercher : devisePickerHtml)
+   ---------------------------------------------------------------------
+   Le vendeur ou l'administrateur choisit la devise dans laquelle il tape
+   le prix d'un produit : franc guinéen, dollar ou euro.
+
+   RIEN D'AUTRE NE CHANGE DANS LE SITE : le montant est toujours converti
+   en euros avant d'être enregistré, car l'euro reste la monnaie de
+   référence du catalogue (voir money() et les taux CURRENCIES ci-dessus).
+   Le visiteur, lui, continue de voir les prix dans la devise qu'il a
+   choisie en haut de page.
+
+   Trois informations sont enregistrées sur chaque produit :
+     - price          le prix converti en euros, utilisé par tout le site
+     - priceCurrency  la devise choisie au moment de la saisie
+     - priceEntered   le montant exactement tel qu'il a été tapé
+
+   Les deux dernières ne servent qu'à réafficher le formulaire de
+   modification dans la devise d'origine, sans erreur d'arrondi.
+   Les anciens produits, qui n'ont ni l'une ni l'autre, sont considérés
+   comme saisis en euros : leur affichage ne bouge pas.
+
+   POUR CHANGER LA DEVISE PROPOSÉE PAR DÉFAUT : modifier la ligne
+   DEVISE_SAISIE_DEFAUT ci-dessous ('GNF', 'USD' ou 'EUR').
+   ===================================================================== */
+const DEVISES_SAISIE = ['GNF','USD','EUR'];
+const DEVISE_SAISIE_DEFAUT = 'GNF';
+const PLACEHOLDER_PRIX = {GNF:'12 000 000', USD:'1 100', EUR:'9500'};
+
+/* Formate un montant DÉJÀ exprimé dans la devise demandée. */
+function formatDevise(montant, code){
+  const c = CURRENCIES[code] || CURRENCIES.EUR;
+  const texte = montant.toLocaleString('fr-FR',{minimumFractionDigits:c.decimals,maximumFractionDigits:c.decimals});
+  return c.before ? `${c.symbol}${texte}` : `${texte} ${c.symbol}`;
+}
+
+/* Convertit un montant saisi dans une devise vers l'euro de reference. */
+function versEuro(montant, code){
+  const c = CURRENCIES[code] || CURRENCIES.EUR;
+  return Math.round((montant / c.rate) * 100) / 100;
+}
+
+/* Retrouve le montant et la devise à réafficher dans le formulaire. */
+function prixSaisiDe(produit){
+  if(!produit) return {montant:'', devise:DEVISE_SAISIE_DEFAUT};
+  const code = (produit.priceCurrency && CURRENCIES[produit.priceCurrency]) ? produit.priceCurrency : 'EUR';
+  if(produit.priceEntered !== undefined && produit.priceEntered !== null){
+    return {montant:produit.priceEntered, devise:code};
+  }
+  const c = CURRENCIES[code];
+  const brut = (parseFloat(produit.price) || 0) * c.rate;
+  const facteur = c.decimals ? 100 : 1;
+  return {montant: Math.round(brut * facteur) / facteur, devise:code};
+}
+
+/* Le menu déroulant des devises, placé à droite du champ prix. */
+function devisePickerHtml(prefixe, choisie){
+  const code = DEVISES_SAISIE.indexOf(choisie) >= 0 ? choisie : DEVISE_SAISIE_DEFAUT;
+  return `<select id="${prefixe}Currency" onchange="majApercuPrix('${prefixe}')" title="Devise de saisie">` +
+    DEVISES_SAISIE.map(function(d){
+      return `<option value="${d}" ${d===code?'selected':''}>${CURRENCIES[d].label}</option>`;
+    }).join('') + `</select>`;
+}
+
+/* Petite ligne d'aide sous le champ : équivalence dans les autres devises. */
+function apercuPrixHtml(montant, code){
+  const valeur = parseFloat(montant);
+  if(isNaN(valeur) || valeur <= 0){
+    return 'Choisissez la devise, puis tapez le montant dans cette devise.';
+  }
+  const euros = versEuro(valeur, code);
+  const autres = DEVISES_SAISIE.filter(function(d){ return d !== code && d !== 'EUR'; })
+    .map(function(d){ return formatDevise(euros * CURRENCIES[d].rate, d); });
+  return `Enregistré comme <strong>${formatDevise(euros,'EUR')}</strong> &middot; soit environ ${autres.join(' &middot; ')}`;
+}
+
+/* Rafraîchit cette ligne d'aide pendant la frappe. */
+function majApercuPrix(prefixe){
+  const champ  = document.getElementById(prefixe + 'Price');
+  const menu   = document.getElementById(prefixe + 'Currency');
+  const aide   = document.getElementById(prefixe + 'PriceHint');
+  if(!champ || !menu || !aide) return;
+  aide.innerHTML = apercuPrixHtml(champ.value, menu.value);
+}
+
+/* Lit le couple prix + devise d'un formulaire.
+   Renvoie null si le montant est absent ou invalide. */
+function lirePrixSaisi(prefixe){
+  const champ = document.getElementById(prefixe + 'Price');
+  const menu  = document.getElementById(prefixe + 'Currency');
+  const montant = parseFloat(champ ? champ.value : '');
+  if(isNaN(montant) || montant <= 0) return null;
+  const code = (menu && CURRENCIES[menu.value]) ? menu.value : 'EUR';
+  return {price: versEuro(montant, code), priceCurrency: code, priceEntered: montant};
+}
+
+/* Rappel de la devise d'origine, affiché dans les listes de produits. */
+function mentionDeviseSaisie(p){
+  if(!p || !p.priceCurrency || p.priceCurrency === 'EUR') return '';
+  const prix = prixSaisiDe(p);
+  return ` &middot; saisi ${formatDevise(prix.montant, prix.devise)}`;
+}
 
 /* ================= I18N ================= */
 let currentLang = 'fr';
@@ -2508,6 +2617,7 @@ let sellerEditProductId = null;
 function renderSellerProducts(shop){
   const myProducts = products.filter(p=>p.shopId===shop.id);
   const editing = sellerEditProductId ? myProducts.find(p=>p.id===sellerEditProductId) : null;
+  const prixSaisi = prixSaisiDe(editing);
   return `
     <h4 class="display" style="font-size:15px;font-weight:500;margin-bottom:10px">${editing?'Modifier le produit':'Ajouter un produit'}</h4>
     <div class="field"><label>Nom du produit</label><input id="spName" value="${editing?editing.name:''}" placeholder="Toyota RAV4 — Gris, ou tout autre article"></div>
@@ -2516,10 +2626,15 @@ function renderSellerProducts(shop){
       <div class="field"><label>Année (si applicable)</label><input id="spYear" value="${editing&&editing.year?editing.year:''}" placeholder="2020, ou laisser vide"></div>
       <div class="field"><label>Détail (kilométrage, taille…)</label><input id="spMileage" value="${editing&&editing.mileage?editing.mileage:''}" placeholder="45 000 km, taille M, etc."></div>
     </div>
-    <div class="field-row">
-      <div class="field"><label>Prix (€)</label><input id="spPrice" type="number" min="1" step="50" value="${editing?editing.price:''}" placeholder="9500"></div>
-      <div class="field"><label>Unités disponibles</label><input id="spStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="1"></div>
+    <div class="field">
+      <label>Prix de vente — choisissez d'abord la devise</label>
+      <div class="prix-ligne">
+        <input id="spPrice" type="number" min="1" step="any" value="${prixSaisi.montant}" placeholder="${PLACEHOLDER_PRIX[prixSaisi.devise]||''}" oninput="majApercuPrix('sp')">
+        ${devisePickerHtml('sp', prixSaisi.devise)}
+      </div>
+      <p class="mini-note" id="spPriceHint">${apercuPrixHtml(prixSaisi.montant, prixSaisi.devise)}</p>
     </div>
+    <div class="field"><label>Unités disponibles</label><input id="spStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="1"></div>
     <div class="field"><label>Marque</label>
       <select id="spCat" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:inherit;background:#fff">
         ${CATEGORIES.map(c=>`<option value="${c}" ${(editing?editing.category===c:c===shop.category)?'selected':''}>${c}</option>`).join('')}
@@ -2548,7 +2663,7 @@ function renderSellerProducts(shop){
         <div class="row-product" style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px">
           <div>
             <div style="font-size:13px;font-weight:500">${p.name}</div>
-            <div style="font-size:11.5px;color:var(--text-muted)">${money(p.price)} · ${p.stock} unité${p.stock>1?'s':''}${p.stock>0&&p.stock<=2?' <span style="color:var(--ember)">⚠ stock faible</span>':''}</div>
+            <div style="font-size:11.5px;color:var(--text-muted)">${money(p.price)}${mentionDeviseSaisie(p)} · ${p.stock} unité${p.stock>1?'s':''}${p.stock>0&&p.stock<=2?' <span style="color:var(--ember)">⚠ stock faible</span>':''}</div>
           </div>
           <div class="row-actions">
             <button class="btn-mini btn-mini-edit" onclick="sellerEditProductId='${p.id}';renderSeller();">✏️ Modifier</button>
@@ -2565,18 +2680,19 @@ async function saveSellerProductEdit(){
   const subtitle = document.getElementById('spScent').value.trim();
   const yearVal = document.getElementById('spYear').value.trim();
   const mileageVal = document.getElementById('spMileage').value.trim();
-  const price = parseFloat(document.getElementById('spPrice').value);
+  const prix = lirePrixSaisi('sp');
   const stock = parseInt(document.getElementById('spStock').value);
   const category = document.getElementById('spCat').value;
   const country = document.getElementById('spCountry').value;
   const desc = document.getElementById('spDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('spPhoto');
-  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ p.images = [await compressImageFile(photoInput.files[0])]; }
     catch(e){ showToast("Impossible de lire la nouvelle photo, ancienne conservée"); }
   }
-  p.name = name; p.subtitle = subtitle; p.price = price; p.stock = stock;
+  p.name = name; p.subtitle = subtitle; p.price = prix.price; p.stock = stock;
+  p.priceCurrency = prix.priceCurrency; p.priceEntered = prix.priceEntered;
   p.category = category; p.country = country; p.desc = desc;
   if(yearVal) p.year = yearVal; else delete p.year;
   if(mileageVal) p.mileage = mileageVal; else delete p.mileage;
@@ -2702,20 +2818,20 @@ async function addSellerProduct(){
   const subtitle = document.getElementById('spScent').value.trim();
   const yearVal = document.getElementById('spYear').value.trim();
   const mileageVal = document.getElementById('spMileage').value.trim();
-  const price = parseFloat(document.getElementById('spPrice').value);
+  const prix = lirePrixSaisi('sp');
   const stock = parseInt(document.getElementById('spStock').value);
   const category = document.getElementById('spCat').value;
   const country = document.getElementById('spCountry').value;
   const desc = document.getElementById('spDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('spPhoto');
-  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
   const images = [];
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ images.push(await compressImageFile(photoInput.files[0])); }
     catch(e){ showToast("Impossible de lire la photo, produit ajouté sans image"); }
   }
   const id = 'p-' + Math.random().toString(36).slice(2,9);
-  const newProduct = {id, name, subtitle, price, stock, category, country, desc, images, shopId:shop.id, shopName:shop.name};
+  const newProduct = {id, name, subtitle, price:prix.price, priceCurrency:prix.priceCurrency, priceEntered:prix.priceEntered, stock, category, country, desc, images, shopId:shop.id, shopName:shop.name};
   if(yearVal) newProduct.year = yearVal;
   if(mileageVal) newProduct.mileage = mileageVal;
   products.push(newProduct);
@@ -3458,11 +3574,12 @@ async function adminDeleteCategory(name){
 let adminEditProductId = null;
 function renderAdminProducts(){
   const editing = adminEditProductId ? products.find(p=>p.id===adminEditProductId) : null;
+  const prixSaisi = prixSaisiDe(editing);
   const list = products.length===0 ? `<p class="mini-note">Aucun produit au catalogue.</p>` : products.map(p=>`
     <div class="row-product" style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px">
       <div>
         <div style="font-size:13px;font-weight:500">${p.name}</div>
-        <div style="font-size:11.5px;color:var(--text-muted)">${p.category} · ${money(p.price)} · stock ${p.stock} · ${p.shopName}</div>
+        <div style="font-size:11.5px;color:var(--text-muted)">${p.category} · ${money(p.price)}${mentionDeviseSaisie(p)} · stock ${p.stock} · ${p.shopName}</div>
       </div>
       <div class="row-actions">
         <button class="btn-mini btn-mini-edit" onclick="adminEditProductId='${p.id}';renderAdmin();">✏️ Modifier</button>
@@ -3473,10 +3590,15 @@ function renderAdminProducts(){
     <h4 class="display" style="font-size:15px;font-weight:500;margin-bottom:10px">${editing?'Modifier le produit':'Ajouter un produit'}</h4>
     <div class="field"><label>Nom du produit</label><input id="apName" value="${editing?editing.name:''}" placeholder="Nom de l'article"></div>
     <div class="field"><label>Sous-titre / détail</label><input id="apSubtitle" value="${editing?editing.subtitle:''}" placeholder="Courte description technique"></div>
-    <div class="field-row">
-      <div class="field"><label>Prix (€)</label><input id="apPrice" type="number" min="1" step="1" value="${editing?editing.price:''}" placeholder="25"></div>
-      <div class="field"><label>Stock</label><input id="apStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="10"></div>
+    <div class="field">
+      <label>Prix de vente — choisissez d'abord la devise</label>
+      <div class="prix-ligne">
+        <input id="apPrice" type="number" min="1" step="any" value="${prixSaisi.montant}" placeholder="${PLACEHOLDER_PRIX[prixSaisi.devise]||''}" oninput="majApercuPrix('ap')">
+        ${devisePickerHtml('ap', prixSaisi.devise)}
+      </div>
+      <p class="mini-note" id="apPriceHint">${apercuPrixHtml(prixSaisi.montant, prixSaisi.devise)}</p>
     </div>
+    <div class="field"><label>Stock</label><input id="apStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="10"></div>
     <div class="field"><label>Catégorie</label>
       <select id="apCat" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:inherit;background:#fff">
         ${CATEGORIES.map(c=>`<option value="${c}" ${editing&&editing.category===c?'selected':''}>${c}</option>`).join('')}
@@ -3583,18 +3705,19 @@ async function saveAdminProductEdit(){
   if(!p) return;
   const name = document.getElementById('apName').value.trim();
   const subtitle = document.getElementById('apSubtitle').value.trim();
-  const price = parseFloat(document.getElementById('apPrice').value);
+  const prix = lirePrixSaisi('ap');
   const stock = parseInt(document.getElementById('apStock').value);
   const category = document.getElementById('apCat').value;
   const country = document.getElementById('apCountry').value;
   const desc = document.getElementById('apDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('apPhoto');
-  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ p.images = [await compressImageFile(photoInput.files[0])]; }
     catch(e){ showToast("Impossible de lire la nouvelle photo, ancienne conservée"); }
   }
-  p.name = name; p.subtitle = subtitle; p.price = price; p.stock = stock;
+  p.name = name; p.subtitle = subtitle; p.price = prix.price; p.stock = stock;
+  p.priceCurrency = prix.priceCurrency; p.priceEntered = prix.priceEntered;
   p.category = category; p.country = country; p.desc = desc;
   await safeSet('products', products, true);
   adminEditProductId = null;
@@ -3910,20 +4033,20 @@ async function removeAnnouncement(idx){
 async function adminAddProduct(){
   const name = document.getElementById('apName').value.trim();
   const subtitle = document.getElementById('apSubtitle').value.trim();
-  const price = parseFloat(document.getElementById('apPrice').value);
+  const prix = lirePrixSaisi('ap');
   const stock = parseInt(document.getElementById('apStock').value);
   const category = document.getElementById('apCat').value;
   const country = document.getElementById('apCountry').value;
   const desc = document.getElementById('apDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('apPhoto');
-  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
   const images = [];
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ images.push(await compressImageFile(photoInput.files[0])); }
     catch(e){ showToast("Impossible de lire la photo, produit ajouté sans image"); }
   }
   const id = 'a-' + Math.random().toString(36).slice(2,9);
-  products.push({id, name, subtitle, price, stock, category, country, desc, images, shopId:null, shopName:ATELIER});
+  products.push({id, name, subtitle, price:prix.price, priceCurrency:prix.priceCurrency, priceEntered:prix.priceEntered, stock, category, country, desc, images, shopId:null, shopName:ATELIER});
   await safeSet('products', products, true);
   renderAdmin();
   renderProducts();
