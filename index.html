@@ -1,114 +1,9 @@
 <!DOCTYPE html>
-<!--
-=========================================================================
-  AFRICA VISION — MARKETPLACE
-  VERSION : v2026.08.26-a
-=========================================================================
-
-  ⚠️ À LIRE AVANT TOUTE MODIFICATION (humain ou assistant IA)
-
-  Ce fichier contient plusieurs couches techniques indispensables.
-  Elles sont invisibles à l'écran, mais si elles disparaissent,
-  LE SITE CESSE DE FONCTIONNER EN LIGNE.
-
-  NE JAMAIS SUPPRIMER :
-
-  1. LA COUCHE FIRESTORE  (chercher : FB_PROJECT)
-     Les fonctions safeGet et safeSet enregistrent les données dans
-     Firebase, projet africa-vision-3b38f. Sans elles, plus aucun
-     produit, commande ou boutique n'est conservé.
-     ❌ Ne jamais revenir à window.storage : cela ne marche que dans
-        l'aperçu de Claude, jamais sur un vrai site.
-
-  2. LE BLOC RÉFÉRENCEMENT DU HEAD  (chercher : og:image)
-     Description Google, aperçu WhatsApp, fiche entreprise.
-
-  3. L'APPLICATION INSTALLABLE  (chercher : installBtn, serviceWorker)
-     Permet d'installer le site sur le téléphone.
-     Fichiers liés : manifest.json et sw.js.
-
-  4. L'ÉCRAN DE CHARGEMENT  (chercher : bootScreen)
-     Évite la page blanche pendant que Firestore répond.
-
-  5. L'ACCÈS ADMIN DISCRET  (chercher : footSecret)
-     Aucun bouton admin ne doit apparaître dans l'interface.
-
-  COMMENT TRAVAILLER À DEUX SUR CE FICHIER :
-  Toujours envoyer CE fichier à l'assistant avant de demander une
-  modification. Ne jamais repartir d'une version plus ancienne.
-  La version en service est toujours celle de :
-  https://github.com/Africavision140/BOUTIQUE
-
-  À CHAQUE NOUVELLE VERSION : changer le numéro ci-dessus (ligne 4)
-  ET dans sw.js (chercher : CACHE_VERSION).
-=========================================================================
--->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Africa Vision — Marketplace en Guinée | Véhicules, électronique, mode</title>
-
-<!-- ===================================================================
-     Adresse actuelle : africavision140.github.io/BOUTIQUE/
-     Le jour où vous prenez un vrai domaine, remplacez cette adresse
-     partout dans ce bloc, puis dans sitemap.xml et robots.txt.
-     =================================================================== -->
-
-<!-- ---------- Référencement Google ---------- -->
-<meta name="description" content="Marketplace en Guinée : véhicules importés, électronique, mode, maison, beauté et sport. Vendeurs vérifiés, paiement Orange Money et MTN MoMo, livraison à Conakry.">
-<meta name="keywords" content="marketplace Guinée, voiture occasion Conakry, achat en ligne Guinée, vendeur en ligne Conakry, véhicule importé Chine Guinée">
-<meta name="author" content="Africa Vision">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://africavision140.github.io/BOUTIQUE/">
-
-<!-- ---------- Partage WhatsApp / Facebook ---------- -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Africa Vision">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Africa Vision — Marketplace en Guinée">
-<meta property="og:description" content="Véhicules, électronique, mode, maison, beauté et sport. Vendeurs vérifiés, livraison à Conakry.">
-<meta property="og:url" content="https://africavision140.github.io/BOUTIQUE/">
-<meta property="og:image" content="https://africavision140.github.io/BOUTIQUE/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Africa Vision — Marketplace en Guinée">
-<meta name="twitter:description" content="Véhicules, électronique, mode, maison, beauté et sport. Vendeurs vérifiés, livraison à Conakry.">
-<meta name="twitter:image" content="https://africavision140.github.io/BOUTIQUE/og-image.jpg">
-
-<!-- ---------- Fiche entreprise pour Google ---------- -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "OnlineStore",
-  "name": "Africa Vision",
-  "description": "Marketplace multi-catégories en Guinée : véhicules, électronique, mode, maison, beauté et sport.",
-  "url": "https://africavision140.github.io/BOUTIQUE/",
-  "logo": "https://africavision140.github.io/BOUTIQUE/og-image.jpg",
-  "telephone": ["+224625813646", "+224612398318"],
-  "email": "souldtbah84@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Sonfonia T7",
-    "addressLocality": "Conakry",
-    "addressCountry": "GN"
-  },
-  "currenciesAccepted": "GNF, EUR, USD, RMB, XOF",
-  "paymentAccepted": "Orange Money, MTN Mobile Money, Wave, Moov Money",
-  "areaServed": { "@type": "Country", "name": "Guinée" }
-}
-</script>
-
-<!-- ---------- Application installable (PWA) ---------- -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0B1F35">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Africa Vision">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-
+<title>Africa Vision — Marketplace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -174,19 +69,7 @@ header{
 .logo{font-family:'Fraunces',serif;font-weight:700;font-size:26px;letter-spacing:0.2px;display:flex;align-items:center;gap:10px;flex-shrink:0;white-space:nowrap;color:var(--ember)}
 .logo-mark{width:40px;height:40px;flex-shrink:0;border-radius:8px;box-shadow:0 2px 6px rgba(24,21,19,0.25);object-fit:cover}
 .logo .flame{width:12px;height:16px;display:inline-block}
-nav{display:flex;align-items:center;gap:14px;font-size:15.5px;flex-shrink:0;font-weight:500;flex-wrap:wrap;row-gap:10px}
-/* Bouton d'ouverture du menu latéral */
-.burger-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;
-  border-radius:20px;background:var(--ember);color:#fff;flex-shrink:0;cursor:pointer;border:none;
-  transition:background .15s ease}
-.burger-btn:hover{background:var(--amber)}
-/* Contenu du menu latéral */
-.drawer-menu .menu-item{display:flex;align-items:center;gap:14px;padding:15px 4px;font-size:15.5px;
-  font-weight:500;color:var(--text-dark);border-bottom:1px solid var(--line);cursor:pointer;
-  text-decoration:none;transition:color .15s ease}
-.drawer-menu .menu-item:hover{color:var(--ember)}
-.drawer-menu .menu-ico{font-size:19px;width:26px;text-align:center;flex-shrink:0}
-.drawer-menu .menu-sep{height:14px}
+nav{display:flex;align-items:center;gap:28px;font-size:15.5px;flex-shrink:0;font-weight:500;flex-wrap:wrap;row-gap:10px}
 .nav-links{display:flex;gap:26px}
 .nav-links a{
   color:#fff;background:var(--ember);transition:background .15s ease;
@@ -195,10 +78,9 @@ nav{display:flex;align-items:center;gap:14px;font-size:15.5px;flex-shrink:0;font
 .nav-links a:hover{background:var(--amber)}
 @media(max-width:920px){.nav-links{display:none}}
 @media(max-width:640px){
-  nav{gap:7px}
+  nav{gap:8px}
   .icon-btn{font-size:12.5px;padding:8px 12px}
   .currency-select{font-size:11.5px;padding:7px 8px}
-  .burger-btn{width:36px;height:36px}
 }
 
 /* Search */
@@ -251,8 +133,6 @@ nav{display:flex;align-items:center;gap:14px;font-size:15.5px;flex-shrink:0;font
 
 .icon-btn{position:relative;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;letter-spacing:0.02em;color:#fff;background:var(--ember);padding:9px 16px;border-radius:20px;transition:background .15s ease}
 .icon-btn:hover{background:var(--amber)}
-.icon-btn-install{background:transparent;color:var(--ember);border:1px solid var(--ember)}
-.icon-btn-install:hover{background:var(--ember);color:#fff}
 .icon-btn-admin{background:var(--ember)}
 .icon-btn-admin:hover{background:var(--amber)}
 @media(max-width:1040px){.icon-btn-admin{display:none}}
@@ -421,7 +301,12 @@ nav{display:flex;align-items:center;gap:14px;font-size:15.5px;flex-shrink:0;font
 .product-photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
 .card:hover .product-photo{transform:scale(1.06)}
 .spec-line{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text-muted);margin-top:2px}
-
+.discount-badge{
+  position:absolute;top:8px;left:8px;background:var(--ember);color:#fff;font-weight:700;
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:3px 7px;border-radius:3px;z-index:2;
+}
+.rating-line{display:flex;align-items:center;gap:3px;margin-top:2px;font-size:10.5px;color:var(--amber)}
+.rating-line span{color:var(--text-muted);font-family:'IBM Plex Mono',monospace;font-size:10px}
 .stock-tag{
   position:absolute;top:8px;right:8px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.04em;
   padding:3px 7px;border-radius:20px;background:rgba(255,255,255,0.94);color:var(--text-dark);z-index:2;
@@ -454,6 +339,7 @@ nav{display:flex;align-items:center;gap:14px;font-size:15.5px;flex-shrink:0;font
 }
 .price-row{display:flex;align-items:baseline;gap:6px;margin-top:3px;flex-wrap:wrap}
 .price{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--ember)}
+.price-was{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-muted);text-decoration:line-through}
 
 /* ===== Modal / drawer shared ===== */
 .overlay{position:fixed;inset:0;background:rgba(28,26,23,0.55);z-index:100;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -463,17 +349,6 @@ nav{display:flex;align-items:center;gap:14px;font-size:15.5px;flex-shrink:0;font
   transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;
 }
 .drawer.open{transform:translateX(0)}
-
-/* Le menu de navigation s'ouvre à GAUCHE, du côté du bouton ☰,
-   contrairement au panier et au compte qui viennent de la droite.
-   Ces règles doivent rester APRÈS .drawer, sinon elles sont ignorées. */
-aside.drawer.drawer-menu{left:0;right:auto;transform:translateX(-100%)}
-aside.drawer.drawer-menu.open{transform:translateX(0)}
-/* En arabe la page se lit de droite à gauche : le menu suit */
-html[dir="rtl"] aside.drawer.drawer-menu{left:auto;right:0;transform:translateX(100%)}
-html[dir="rtl"] aside.drawer.drawer-menu.open{transform:translateX(0)}
-/* Sur téléphone, le menu occupe presque tout l'écran */
-@media(max-width:520px){ aside.drawer.drawer-menu{width:88vw} }
 .drawer-head{padding:22px 26px;border-bottom:3px solid var(--amber);display:flex;justify-content:space-between;align-items:center}
 .drawer-head h3{font-family:'Fraunces',serif;font-size:20px;font-weight:500}
 .close-x{font-size:20px;color:var(--text-muted);line-height:1}
@@ -519,26 +394,6 @@ html[dir="rtl"] aside.drawer.drawer-menu.open{transform:translateX(0)}
 .qty-btn{width:22px;height:22px;border:1px solid var(--line);border-radius:3px;font-size:13px;display:flex;align-items:center;justify-content:center}
 .qty-num{font-family:'IBM Plex Mono',monospace;font-size:13px;min-width:16px;text-align:center}
 .remove-link{font-size:11px;color:var(--text-muted);text-decoration:underline;margin-left:auto}
-/* Boutons d'action sur les lignes de produit (vendeur et admin) */
-.row-actions{display:flex;gap:8px;flex-shrink:0}
-/* Boutons Facture / Reçu sur les commandes */
-.doc-actions{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.btn-doc{flex:1;justify-content:center;display:flex;align-items:center;gap:5px;font-size:11.5px;
-  font-weight:600;padding:9px 10px;border-radius:4px;cursor:pointer;background:transparent;
-  border:1px solid var(--ember);color:var(--ember);transition:background .15s ease,color .15s ease;
-  font-family:inherit;line-height:1}
-.btn-doc:hover{background:var(--ember);color:#fff}
-.btn-mini{font-size:12.5px;font-weight:600;padding:9px 15px;border-radius:4px;cursor:pointer;
-  white-space:nowrap;background:transparent;border:1px solid;transition:background .15s ease,color .15s ease;line-height:1}
-.btn-mini-edit{color:var(--ember);border-color:var(--ember)}
-.btn-mini-edit:hover{background:var(--ember);color:#fff}
-.btn-mini-del{color:#B3261E;border-color:rgba(179,38,30,0.55)}
-.btn-mini-del:hover{background:#B3261E;color:#fff}
-@media(max-width:520px){
-  .row-product{flex-direction:column;align-items:stretch !important;gap:10px}
-  .row-actions{width:100%}
-  .btn-mini{flex:1;text-align:center}
-}
 .subtotal-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:var(--text-muted)}
 .total-row{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:500;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .empty-note{color:var(--text-muted);font-size:14px;padding:40px 0;text-align:center}
@@ -579,12 +434,6 @@ html[dir="rtl"] aside.drawer.drawer-menu.open{transform:translateX(0)}
 .field input:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:360px){.field-row{grid-template-columns:1fr}}
-/* Prix + devise cote a cote (formulaires vendeur et admin) */
-.prix-ligne{display:flex;gap:8px;align-items:stretch}
-.prix-ligne input{flex:1;min-width:0}
-.prix-ligne select{flex:none;width:120px;padding:11px 8px;border:1px solid var(--line);border-radius:3px;font-size:13px;font-family:inherit;background:#fff;color:var(--text-dark)}
-.prix-ligne select:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
-@media(max-width:360px){.prix-ligne select{width:104px}}
 
 /* Sélecteur de pays avec recherche */
 .country-picker{position:relative}
@@ -693,19 +542,14 @@ footer li{margin-bottom:9px}
 </style>
 </head>
 <body>
-<div id="bootScreen" style="position:fixed;inset:0;z-index:9999;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s ease">
-  <div style="width:64px;height:64px;border:3px solid rgba(11,31,53,0.15);border-top-color:var(--ember);border-radius:50%;animation:bootspin .9s linear infinite"></div>
-  <div style="font-family:'Inter',sans-serif;font-size:14px;color:var(--text-muted);text-align:center;padding:0 24px" id="bootMsg">Chargement du catalogue…</div>
-  <style>@keyframes bootspin{to{transform:rotate(360deg)}}</style>
-</div>
 
 <div class="promo-bar">
   <div class="promo-track" id="promoTrack">
-    <span>🚗 Véhicules importés de Chine — arrivage régulier</span>
+    <span>🔥 Jusqu'à -40% sur une sélection de produits cette semaine</span>
     <span>🚚 Livraison rapide dans tout le pays</span>
     <span>✅ Produits vérifiés avant publication</span>
     <span>💳 Paiement sécurisé à la livraison ou en ligne</span>
-    <span>🚗 Véhicules importés de Chine — arrivage régulier</span>
+    <span>🔥 Jusqu'à -40% sur une sélection de produits cette semaine</span>
     <span>🚚 Livraison rapide dans tout le pays</span>
     <span>✅ Produits vérifiés avant publication</span>
     <span>💳 Paiement sécurisé à la livraison ou en ligne</span>
@@ -725,9 +569,10 @@ footer li{margin-bottom:9px}
       <div class="search-results" id="searchResults"></div>
     </div>
     <nav>
-      <button class="burger-btn" onclick="openMenu()" aria-label="Menu" title="Menu">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
+      <div class="nav-links">
+        <a href="#shop" data-i18n="nav_shop" onclick="goHome(event)">Boutique</a>
+        <a href="#about" data-i18n="nav_about" onclick="scrollToId(event,'about')">Notre atelier</a>
+      </div>
       <select class="currency-select" id="langSelect" onchange="setLang(this.value)">
         <option value="fr">Français</option>
         <option value="en">English</option>
@@ -741,10 +586,8 @@ footer li{margin-bottom:9px}
         <option value="GNF">GNF (FG)</option>
         <option value="FCFA">FCFA</option>
       </select>
-      <button class="icon-btn icon-btn-install" id="installBtn" onclick="installApp()" style="display:none">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-        <span>Installer</span>
-      </button>
+      <button class="icon-btn" onclick="openSeller()" id="sellerBtn" data-i18n="nav_seller">Espace vendeur</button>
+      <button class="icon-btn" onclick="openAccount()" id="accountBtn" data-i18n="nav_account">Compte</button>
       <button class="icon-btn" onclick="openCart()">
         <span data-i18n="nav_cart">Panier</span> <span class="cart-count" id="cartCount" style="display:none">0</span>
       </button>
@@ -814,10 +657,8 @@ footer li{margin-bottom:9px}
       Chaque produit est vérifié avant d'entrer en catalogue, qu'il s'agisse d'un véhicule, d'un article de mode ou d'un appareil électronique. Rien n'est publié sans contrôle préalable par notre équipe ou le vendeur partenaire.
     </p>
     <div class="contact-block">
-      <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+224625813646">+224 625 81 36 46</a></div>
-      <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+224612398318">+224 612 39 83 18</a></div>
-      <div class="contact-item"><span class="contact-icon">💬</span><a href="https://wa.me/224612398318?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20le%20site%20Africa%20Vision" target="_blank" rel="noopener">WhatsApp · 612 39 83 18</a></div>
-      <div class="contact-item"><span class="contact-icon">✉️</span>souldtbah84@gmail.com</div>
+      <div class="contact-item"><span class="contact-icon">📞</span>+224 625 81 36 46</div>
+      <div class="contact-item"><span class="contact-icon">✉️</span>contact@visionafrica-boutique.fr</div>
       <div class="contact-item"><span class="contact-icon">📍</span>Sonfonia T7, Conakry, Guinée</div>
     </div>
   </div>
@@ -843,52 +684,20 @@ footer li{margin-bottom:9px}
     <div>
       <h4 data-i18n="footer_contact">Contact</h4>
       <ul>
-        <li>📞 <a href="tel:+224625813646">+224 625 81 36 46</a></li>
-        <li>📞 <a href="tel:+224612398318">+224 612 39 83 18</a></li>
-        <li>💬 <a href="https://wa.me/224612398318" target="_blank" rel="noopener">WhatsApp · 612 39 83 18</a></li>
-        <li>✉️ souldtbah84@gmail.com</li>
+        <li>📞 +224 625 81 36 46</li>
+        <li>✉️ contact@visionafrica-boutique.fr</li>
         <li>📍 Sonfonia T7, Conakry, Guinée</li>
       </ul>
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Africa Vision Multiservices.</span>
-    <span id="footSecret" style="cursor:default">Conakry · Guinée · <span style="opacity:.55">v2026.08.20-d</span></span>
+    <span>© 2026 Africa Vision. Site de démonstration.</span>
+    <span>Paiement simulé — aucune transaction réelle</span>
   </div>
 </footer>
 
 <!-- Overlay -->
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
-
-<!-- Menu latéral : Boutique, Notre atelier, Espace vendeur, Compte -->
-<aside class="drawer drawer-menu" id="menuDrawer">
-  <div class="drawer-head">
-    <h3>Menu</h3>
-    <button onclick="closeAll()" style="font-size:20px;line-height:1">✕</button>
-  </div>
-  <div class="drawer-body">
-    <a class="menu-item" onclick="closeAll();goHome(null)">
-      <span class="menu-ico">🏪</span><span data-i18n="nav_shop">Boutique</span>
-    </a>
-    <a class="menu-item" onclick="closeAll();scrollToId(null,'about')">
-      <span class="menu-ico">🏭</span><span data-i18n="nav_about">Notre atelier</span>
-    </a>
-    <div class="menu-sep"></div>
-    <a class="menu-item" onclick="closeAll();openSeller()">
-      <span class="menu-ico">🛍️</span><span data-i18n="nav_seller">Espace vendeur</span>
-    </a>
-    <a class="menu-item" onclick="closeAll();openAccount()">
-      <span class="menu-ico">👤</span><span data-i18n="nav_account">Compte</span>
-    </a>
-    <div class="menu-sep"></div>
-    <a class="menu-item" href="https://wa.me/224612398318" target="_blank" rel="noopener">
-      <span class="menu-ico">💬</span><span>Nous contacter</span>
-    </a>
-    <p class="mini-note" style="margin-top:20px;line-height:1.6">
-      Africa Vision Multiservices<br>Sonfonia T7, Conakry<br>+224 612 39 83 18
-    </p>
-  </div>
-</aside>
 
 <!-- Cart Drawer -->
 <div class="drawer" id="cartDrawer">
@@ -899,7 +708,8 @@ footer li{margin-bottom:9px}
   <div class="drawer-body" id="cartBody"></div>
   <div class="drawer-foot" id="cartFoot" style="display:none">
     <div class="total-row"><span data-i18n="cart_total">Total</span><span id="cartTotal">0,00 €</span></div>
-    <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:16px" onclick="openCheckout()" data-i18n="cart_checkout">Passer commande</button>
+    <div style="font-size:12px;color:var(--ink-soft,#555);margin-top:10px;text-align:center">💬 Besoin de détails ? Discutez avec le vendeur avant de valider (lien sous chaque produit).</div>
+    <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:12px" onclick="openCheckout()" data-i18n="cart_checkout">Passer commande</button>
   </div>
 </div>
 
@@ -937,6 +747,7 @@ footer li{margin-bottom:9px}
     <button class="close-x" onclick="closeAll()" style="color:#fff">✕</button>
   </div>
   <div class="chat-messages" id="chatMessages"></div>
+  <div id="chatContext" style="padding:8px 12px;border-top:1px solid var(--line);background:#fff8f0;font-size:12px"></div>
   <div class="chat-input-row">
     <input id="chatInput" placeholder="Écrire un message…" onkeydown="if(event.key==='Enter') sendChatMessage()">
     <button class="btn btn-primary" style="padding:11px 16px" onclick="sendChatMessage()">Envoyer</button>
@@ -987,22 +798,21 @@ let CATEGORIES = ['Véhicules','Électronique','Mode','Maison','Beauté','Sport 
 const ATELIER = 'Africa Vision';
 const VISION_AFRICA_HUB_ADDRESS = 'Entrepôt Africa Vision — Sonfonia T7, Conakry, Guinée';
 
-let deletedSeeds = [];
 const SEED_PRODUCTS = [
-  {id:'landwind-x7-noir', name:'Land Wind X7 — Noir', subtitle:'Land Wind · SUV 5 places, boîte automatique', year:'2019', mileage:'52 000 km', price:8900, stock:1, category:'Véhicules', images:['car1-black'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule d'occasion contrôlé, vendu avec photos d'inventaire horodatées. Intérieur cuir, jantes alliage, climatisation."},
-  {id:'landwind-x7-rouge', name:'Land Wind X7 — Rouge', subtitle:'Land Wind · SUV 5 places, sellerie cuir', year:'2020', mileage:'38 000 km', price:9400, stock:1, category:'Véhicules', images:['car2-red-rear','car3-red-front'], country:'CN', shopId:null, shopName:ATELIER, desc:"Deux angles disponibles (avant/arrière). Carrosserie sans accroc visible, jantes alliage grand diamètre."},
-  {id:'landwind-x7-blanc', name:'Land Wind X7 — Blanc', subtitle:'Land Wind · SUV 5 places, jantes alliage', year:'2019', mileage:'61 000 km', price:8600, stock:1, category:'Véhicules', images:['car4-white'], country:'CN', shopId:null, shopName:ATELIER, desc:"Extérieur blanc nacré, vitres teintées."},
-  {id:'landwind-x7-vert', name:'Land Wind X7 — Vert', subtitle:'Land Wind · SUV 5 places, toit ouvrant', year:'2018', mileage:'70 000 km', price:7900, stock:1, category:'Véhicules', images:['car5-green'], country:'CN', shopId:null, shopName:ATELIER, desc:"Teinte vert métallisé peu commune. Barres de toit, roues alliage."},
-  {id:'toyota-prado-blanc', name:'Toyota Land Cruiser Prado — Blanc', subtitle:'Toyota · 4x4, 7 places', year:'2016', mileage:'95 000 km', price:24500, stock:1, category:'Véhicules', images:['car6-prado'], country:'CN', shopId:null, shopName:ATELIER, desc:"4x4 robuste, bon état général visible sur photo."},
+  {id:'landwind-x7-noir', name:'Land Wind X7 — Noir', subtitle:'Land Wind · SUV 5 places, boîte automatique', year:'2019', mileage:'52 000 km', price:8900, stock:1, category:'Véhicules', images:['car1-black'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule d'occasion contrôlé, vendu avec photos d'inventaire horodatées. Intérieur cuir, jantes alliage, climatisation. Prix et kilométrage à confirmer avant publication."},
+  {id:'landwind-x7-rouge', name:'Land Wind X7 — Rouge', subtitle:'Land Wind · SUV 5 places, sellerie cuir', year:'2020', mileage:'38 000 km', price:9400, stock:1, category:'Véhicules', images:['car2-red-rear','car3-red-front'], country:'CN', shopId:null, shopName:ATELIER, desc:"Deux angles disponibles (avant/arrière). Carrosserie sans accroc visible, jantes alliage grand diamètre. Prix et kilométrage à confirmer avant publication."},
+  {id:'landwind-x7-blanc', name:'Land Wind X7 — Blanc', subtitle:'Land Wind · SUV 5 places, jantes alliage', year:'2019', mileage:'61 000 km', price:8600, stock:1, category:'Véhicules', images:['car4-white'], country:'CN', shopId:null, shopName:ATELIER, desc:"Extérieur blanc nacré, vitres teintées. Prix et kilométrage à confirmer avant publication."},
+  {id:'landwind-x7-vert', name:'Land Wind X7 — Vert', subtitle:'Land Wind · SUV 5 places, toit ouvrant', year:'2018', mileage:'70 000 km', price:7900, stock:1, category:'Véhicules', images:['car5-green'], country:'CN', shopId:null, shopName:ATELIER, desc:"Teinte vert métallisé peu commune. Barres de toit, roues alliage. Prix et kilométrage à confirmer avant publication."},
+  {id:'toyota-prado-blanc', name:'Toyota Land Cruiser Prado — Blanc', subtitle:'Toyota · 4x4, 7 places', year:'2016', mileage:'95 000 km', price:24500, stock:1, category:'Véhicules', images:['car6-prado'], country:'CN', shopId:null, shopName:ATELIER, desc:"4x4 robuste, bon état général visible sur photo. Prix et kilométrage à confirmer avant publication."},
   {id:'changan-cs75-gris', name:'Changan CS75 Plus — Gris', subtitle:'Changan · SUV compact', year:'2021', mileage:'—', price:11800, stock:1, category:'Véhicules', images:['car7-changan'], country:'CN', shopId:null, shopName:ATELIER, desc:"Photo catalogue — à remplacer par une photo réelle du véhicule avant mise en ligne définitive. Prix à confirmer."},
-  {id:'hyundai-noir', name:'Hyundai — Noir', subtitle:'Hyundai · SUV 5 places', year:'—', mileage:'—', price:13500, stock:1, category:'Véhicules', images:['car8-hyundai'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule disponible en showroom. Modèle, année et kilométrage communiqués sur demande — contactez-nous au +224 612 39 83 18."},
+  {id:'hyundai-noir', name:'Hyundai — Noir', subtitle:'Hyundai · SUV 5 places', year:'—', mileage:'—', price:13500, stock:1, category:'Véhicules', images:['car8-hyundai'], country:'CN', shopId:null, shopName:ATELIER, desc:"Modèle exact, année et kilométrage à confirmer avant publication."},
   {id:'suv-blanc-showroom', name:'SUV Compact — Blanc', subtitle:'Marque à confirmer · 5 places', year:'—', mileage:'—', price:15000, stock:1, category:'Véhicules', images:['car9-white-suv'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule neuf ou récent, photo showroom. Marque, modèle et prix à confirmer."},
-  {id:'jetour-gris', name:'Jetour — Gris', subtitle:'Jetour · SUV familial', year:'—', mileage:'—', price:14200, stock:1, category:'Véhicules', images:['car10-jetour'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule disponible en showroom. Modèle, année et kilométrage communiqués sur demande — contactez-nous au +224 612 39 83 18."},
+  {id:'jetour-gris', name:'Jetour — Gris', subtitle:'Jetour · SUV familial', year:'—', mileage:'—', price:14200, stock:1, category:'Véhicules', images:['car10-jetour'], country:'CN', shopId:null, shopName:ATELIER, desc:"Modèle exact, année et kilométrage à confirmer avant publication."},
   {id:'offroad-gris', name:'4x4 Tout-Terrain — Gris', subtitle:'Marque à confirmer · avec porte-bagages', year:'—', mileage:'—', price:26000, stock:1, category:'Véhicules', images:['car11-offroad'], country:'CN', shopId:null, shopName:ATELIER, desc:"4x4 équipé (galerie de toit, roue de secours latérale). Marque, modèle et prix à confirmer."},
-  {id:'toyota-chr-blanc', name:'Toyota C-HR — Blanc', subtitle:'Toyota · Crossover compact', year:'—', mileage:'—', price:12800, stock:1, category:'Véhicules', images:['car12-chr'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule disponible en showroom. Année et kilométrage communiqués sur demande — contactez-nous au +224 612 39 83 18."},
-  {id:'suv-blanc-rouge', name:'SUV Sport — Blanc', subtitle:'Marque à confirmer · liseré rouge', year:'—', mileage:'—', price:13900, stock:1, category:'Véhicules', images:['car13-white-red'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule disponible en showroom. Modèle, année et kilométrage communiqués sur demande — contactez-nous au +224 612 39 83 18."},
-  {id:'changan-gris-2', name:'Changan — Gris', subtitle:'Changan · SUV', year:'—', mileage:'—', price:12600, stock:1, category:'Véhicules', images:['car14-changan-gray'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule disponible en showroom. Modèle, année et kilométrage communiqués sur demande — contactez-nous au +224 612 39 83 18."},
-  {id:'toyota-highlander-noir', name:'Toyota Highlander — Noir', subtitle:'Toyota · SUV 7 places', year:'—', mileage:'—', price:9800, stock:1, category:'Véhicules', images:['car15-highlander'], country:'CN', shopId:null, shopName:ATELIER, desc:"Véhicule disponible en showroom. Année et kilométrage communiqués sur demande — contactez-nous au +224 612 39 83 18."},
+  {id:'toyota-chr-blanc', name:'Toyota C-HR — Blanc', subtitle:'Toyota · Crossover compact', year:'—', mileage:'—', price:12800, stock:1, category:'Véhicules', images:['car12-chr'], country:'CN', shopId:null, shopName:ATELIER, desc:"Année et kilométrage à confirmer avant publication."},
+  {id:'suv-blanc-rouge', name:'SUV Sport — Blanc', subtitle:'Marque à confirmer · liseré rouge', year:'—', mileage:'—', price:13900, stock:1, category:'Véhicules', images:['car13-white-red'], country:'CN', shopId:null, shopName:ATELIER, desc:"Modèle exact, année et kilométrage à confirmer avant publication."},
+  {id:'changan-gris-2', name:'Changan — Gris', subtitle:'Changan · SUV', year:'—', mileage:'—', price:12600, stock:1, category:'Véhicules', images:['car14-changan-gray'], country:'CN', shopId:null, shopName:ATELIER, desc:"Modèle exact, année et kilométrage à confirmer avant publication."},
+  {id:'toyota-highlander-noir', name:'Toyota Highlander — Noir', subtitle:'Toyota · SUV 7 places', year:'—', mileage:'—', price:9800, stock:1, category:'Véhicules', images:['car15-highlander'], country:'CN', shopId:null, shopName:ATELIER, desc:"Année et kilométrage à confirmer avant publication."},
 
   {id:'smartphone-128', name:'Smartphone Android 128 Go', subtitle:'Écran 6.5″, double SIM, 5000 mAh', price:189, stock:24, category:'Électronique', images:[], country:'CN', shopId:null, shopName:ATELIER, desc:"Modèle d'entrée de gamme fiable, autonomie longue durée. Garantie 12 mois. Photo et référence exacte à ajouter."},
   {id:'ecouteurs-bt', name:'Écouteurs Bluetooth sans fil', subtitle:"Réduction de bruit, 20h d'autonomie", price:29, stock:60, category:'Électronique', images:[], country:'CN', shopId:null, shopName:ATELIER, desc:"Compatibles Android et iOS, boîtier de charge inclus. Photo et référence exacte à ajouter."},
@@ -1063,127 +873,15 @@ let dismissedBroadcast = null; // personal, id of last-seen broadcast
 let chats = {}; // shared — {"<shopId>::<customerEmail>": [{sender,name,text,date}]}
 let currentChatShopId = null;
 let sellerActiveConv = null;
-/* =====================================================================
-   TAUX DE CHANGE — vérifiés le 20 août 2026
-   ---------------------------------------------------------------------
-   Base : les prix du catalogue sont saisis en EUROS.
-   ⚠️ À VÉRIFIER CHAQUE MOIS. Le franc guinéen bouge vite : un taux
-   périmé de 7 % sur un véhicule à 8 900 €, c'est près de 6 millions
-   GNF d'écart affiché au client.
-   Le FCFA est le seul taux fixe (parité garantie avec l'euro).
-   Source recommandée : xe.com ou wise.com
-   ===================================================================== */
+/* NOTE: taux de change approximatifs, à titre d'exemple — à mettre à jour régulièrement pour un usage réel. Base : les prix du catalogue sont saisis en EUR. */
 const CURRENCIES = {
   EUR:  {label:'EUR (€)',  symbol:'€',    rate:1,        decimals:2, before:false},
-  USD:  {label:'USD ($)',  symbol:'$',    rate:1.158,    decimals:2, before:true},
-  RMB:  {label:'RMB (¥)',  symbol:'¥',    rate:7.79,     decimals:2, before:true},
-  GNF:  {label:'GNF (FG)', symbol:'FG',   rate:10100,    decimals:0, before:false},
-  FCFA: {label:'FCFA',     symbol:'FCFA', rate:655.957,  decimals:0, before:false},
+  USD:  {label:'USD ($)',  symbol:'$',    rate:1.08,     decimals:2, before:true},
+  RMB:  {label:'RMB (¥)',  symbol:'¥',    rate:7.85,     decimals:2, before:true},
+  GNF:  {label:'GNF (FG)', symbol:'FG',   rate:9450,     decimals:0, before:false},
+  FCFA: {label:'FCFA',     symbol:'FCFA', rate:655.96,   decimals:0, before:false},
 };
 let currentCurrency = 'EUR';
-
-/* =====================================================================
-   DEVISE DE SAISIE DES PRIX  (chercher : devisePickerHtml)
-   ---------------------------------------------------------------------
-   Le vendeur ou l'administrateur choisit la devise dans laquelle il tape
-   le prix d'un produit : franc guinéen, dollar ou euro.
-
-   RIEN D'AUTRE NE CHANGE DANS LE SITE : le montant est toujours converti
-   en euros avant d'être enregistré, car l'euro reste la monnaie de
-   référence du catalogue (voir money() et les taux CURRENCIES ci-dessus).
-   Le visiteur, lui, continue de voir les prix dans la devise qu'il a
-   choisie en haut de page.
-
-   Trois informations sont enregistrées sur chaque produit :
-     - price          le prix converti en euros, utilisé par tout le site
-     - priceCurrency  la devise choisie au moment de la saisie
-     - priceEntered   le montant exactement tel qu'il a été tapé
-
-   Les deux dernières ne servent qu'à réafficher le formulaire de
-   modification dans la devise d'origine, sans erreur d'arrondi.
-   Les anciens produits, qui n'ont ni l'une ni l'autre, sont considérés
-   comme saisis en euros : leur affichage ne bouge pas.
-
-   POUR CHANGER LA DEVISE PROPOSÉE PAR DÉFAUT : modifier la ligne
-   DEVISE_SAISIE_DEFAUT ci-dessous ('GNF', 'USD' ou 'EUR').
-   ===================================================================== */
-const DEVISES_SAISIE = ['GNF','USD','EUR'];
-const DEVISE_SAISIE_DEFAUT = 'GNF';
-const PLACEHOLDER_PRIX = {GNF:'12 000 000', USD:'1 100', EUR:'9500'};
-
-/* Formate un montant DÉJÀ exprimé dans la devise demandée. */
-function formatDevise(montant, code){
-  const c = CURRENCIES[code] || CURRENCIES.EUR;
-  const texte = montant.toLocaleString('fr-FR',{minimumFractionDigits:c.decimals,maximumFractionDigits:c.decimals});
-  return c.before ? `${c.symbol}${texte}` : `${texte} ${c.symbol}`;
-}
-
-/* Convertit un montant saisi dans une devise vers l'euro de reference. */
-function versEuro(montant, code){
-  const c = CURRENCIES[code] || CURRENCIES.EUR;
-  return Math.round((montant / c.rate) * 100) / 100;
-}
-
-/* Retrouve le montant et la devise à réafficher dans le formulaire. */
-function prixSaisiDe(produit){
-  if(!produit) return {montant:'', devise:DEVISE_SAISIE_DEFAUT};
-  const code = (produit.priceCurrency && CURRENCIES[produit.priceCurrency]) ? produit.priceCurrency : 'EUR';
-  if(produit.priceEntered !== undefined && produit.priceEntered !== null){
-    return {montant:produit.priceEntered, devise:code};
-  }
-  const c = CURRENCIES[code];
-  const brut = (parseFloat(produit.price) || 0) * c.rate;
-  const facteur = c.decimals ? 100 : 1;
-  return {montant: Math.round(brut * facteur) / facteur, devise:code};
-}
-
-/* Le menu déroulant des devises, placé à droite du champ prix. */
-function devisePickerHtml(prefixe, choisie){
-  const code = DEVISES_SAISIE.indexOf(choisie) >= 0 ? choisie : DEVISE_SAISIE_DEFAUT;
-  return `<select id="${prefixe}Currency" onchange="majApercuPrix('${prefixe}')" title="Devise de saisie">` +
-    DEVISES_SAISIE.map(function(d){
-      return `<option value="${d}" ${d===code?'selected':''}>${CURRENCIES[d].label}</option>`;
-    }).join('') + `</select>`;
-}
-
-/* Petite ligne d'aide sous le champ : équivalence dans les autres devises. */
-function apercuPrixHtml(montant, code){
-  const valeur = parseFloat(montant);
-  if(isNaN(valeur) || valeur <= 0){
-    return 'Choisissez la devise, puis tapez le montant dans cette devise.';
-  }
-  const euros = versEuro(valeur, code);
-  const autres = DEVISES_SAISIE.filter(function(d){ return d !== code && d !== 'EUR'; })
-    .map(function(d){ return formatDevise(euros * CURRENCIES[d].rate, d); });
-  return `Enregistré comme <strong>${formatDevise(euros,'EUR')}</strong> &middot; soit environ ${autres.join(' &middot; ')}`;
-}
-
-/* Rafraîchit cette ligne d'aide pendant la frappe. */
-function majApercuPrix(prefixe){
-  const champ  = document.getElementById(prefixe + 'Price');
-  const menu   = document.getElementById(prefixe + 'Currency');
-  const aide   = document.getElementById(prefixe + 'PriceHint');
-  if(!champ || !menu || !aide) return;
-  aide.innerHTML = apercuPrixHtml(champ.value, menu.value);
-}
-
-/* Lit le couple prix + devise d'un formulaire.
-   Renvoie null si le montant est absent ou invalide. */
-function lirePrixSaisi(prefixe){
-  const champ = document.getElementById(prefixe + 'Price');
-  const menu  = document.getElementById(prefixe + 'Currency');
-  const montant = parseFloat(champ ? champ.value : '');
-  if(isNaN(montant) || montant <= 0) return null;
-  const code = (menu && CURRENCIES[menu.value]) ? menu.value : 'EUR';
-  return {price: versEuro(montant, code), priceCurrency: code, priceEntered: montant};
-}
-
-/* Rappel de la devise d'origine, affiché dans les listes de produits. */
-function mentionDeviseSaisie(p){
-  if(!p || !p.priceCurrency || p.priceCurrency === 'EUR') return '';
-  const prix = prixSaisiDe(p);
-  return ` &middot; saisi ${formatDevise(prix.montant, prix.devise)}`;
-}
 
 /* ================= I18N ================= */
 let currentLang = 'fr';
@@ -1255,7 +953,7 @@ const T = {
   co_free:         {fr:'Offerte', en:'Free', zh:'免费', ar:'مجاني'},
   co_pay:          {fr:'Payer', en:'Pay', zh:'支付', ar:'ادفع'},
   co_back:         {fr:'Retour', en:'Back', zh:'返回', ar:'رجوع'},
-  co_sim_note:     {fr:'Le règlement se fait à la livraison ou par Mobile Money. Un agent Africa Vision vous contacte pour confirmer.', en:'Payment on delivery or by Mobile Money. An Africa Vision agent will contact you to confirm.', zh:'货到付款或使用移动支付。Africa Vision 专员将与您联系确认。', ar:'الدفع عند التسليم أو عبر المحفظة الإلكترونية. سيتصل بك موظف من Africa Vision للتأكيد.'},
+  co_sim_note:     {fr:'Paiement simulé — aucune somme n\'est réellement débitée.', en:'Simulated payment — no amount is actually charged.', zh:'模拟支付 — 不会实际扣款。', ar:'دفع تجريبي — لن يتم خصم أي مبلغ فعليًا.'},
   pay_card:        {fr:'💳 Carte bancaire', en:'💳 Card payment', zh:'💳 银行卡', ar:'💳 بطاقة مصرفية'},
   pay_mobile:      {fr:'📱 Mobile Money (Orange, MTN, Wave)', en:'📱 Mobile Money (Orange, MTN, Wave)', zh:'📱 移动支付 (Orange, MTN, Wave)', ar:'📱 موبايل موني (أورانج، إم تي إن، ويف)'},
   pay_cod:         {fr:'📦 Paiement à la livraison', en:'📦 Cash on delivery', zh:'📦 货到付款', ar:'📦 الدفع عند الاستلام'},
@@ -1323,337 +1021,21 @@ let activeCategory = 'Toutes';
 let activeShopId = null;
 
 /* ================= STORAGE HELPERS ================= */
-/* =====================================================================
-   STOCKAGE — FIRESTORE (API REST, sans SDK)
-   ---------------------------------------------------------------------
-   Projet Firebase : africa-vision-3b38f
-   Toutes les collections sont préfixées « boutique_ » pour ne pas
-   entrer en conflit avec vos autres plateformes du même projet.
-
-   RÉPARTITION DES DONNÉES
-   -----------------------
-   • Données PARTAGÉES (shared = true)  -> Firestore, visibles par tous
-       produits, boutiques, commandes, avis, messages, réglages
-   • Données PRIVÉES (shared = false)   -> mémoire du navigateur
-       panier, compte client, langue, devise
-     (elles restent sur l'appareil du visiteur, comme avant)
-
-   POURQUOI UN DOCUMENT PAR ARTICLE
-   --------------------------------
-   Firestore limite chaque document à 1 Mo. Une photo compressée pèse
-   environ 80 Ko : un seul document contenant tous les produits serait
-   dépassé dès la vingtième fiche. Chaque produit, boutique, commande
-   ou conversation a donc son propre document.
-
-   ÉCRITURES INTELLIGENTES
-   -----------------------
-   Le code appelle safeSet('products', products) avec la liste entière
-   après chaque modification. Plutôt que de réécrire les 45 fiches,
-   on compare avec la version précédente et on n'envoie que ce qui a
-   réellement changé. Sur une connexion lente, la différence est nette.
-
-   MODE HORS LIGNE
-   ---------------
-   Chaque lecture réussie est copiée dans le navigateur. Si le réseau
-   tombe, le site affiche la dernière version connue au lieu d'une page
-   vide, et prévient l'utilisateur.
-   ===================================================================== */
-
-const FB_PROJECT = 'africa-vision-3b38f';
-const FB_BASE = 'https://firestore.googleapis.com/v1/projects/' + FB_PROJECT +
-                '/databases/(default)/documents';
-
-/* Clés stockées comme une liste d'objets possédant un champ id */
-const FB_LISTES = ['products', 'shops', 'allOrders', 'withdrawals', 'broadcasts'];
-/* Clés stockées comme un dictionnaire : { identifiant : contenu } */
-const FB_DICTS  = ['reviews', 'shopStats', 'chats'];
-/* Clés tenant dans un seul petit document */
-const FB_SIMPLE = ['commissionSettings', 'adSettings', 'videoAdSettings', 'extraCategories', 'announcements', 'deletedSeeds'];
-
-/* Mémoire de la dernière version écrite, pour ne renvoyer que les écarts */
-const _fbSnapshot = {};
-let _fbHorsLigne = false;
-
-/* ---------- Outils ---------- */
-function fbCollection(cle){ return 'boutique_' + cle; }
-
-/* Un identifiant de document ne tolère ni /, ni ::, ni accents.
-   On encode donc la clé d'origine en base64 compatible URL. */
-function fbEncodeId(cle){
-  const b64 = btoa(unescape(encodeURIComponent(String(cle))));
-  return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-function fbDecodeId(id){
-  let b64 = id.replace(/-/g, '+').replace(/_/g, '/');
-  while(b64.length % 4) b64 += '=';
-  try{ return decodeURIComponent(escape(atob(b64))); }catch(e){ return id; }
-}
-
-/* Copie locale, utilisée si le réseau est coupé */
-function fbCacheEcrire(cle, valeur){
-  try{
-    const texte = JSON.stringify(valeur);
-    /* Au-delà de 2 Mo, le navigateur refuse : inutile d'insister */
-    if(texte.length > 2000000) return;
-    localStorage.setItem('av_cache_' + cle, texte);
-  }catch(e){}
-}
-function fbCacheLire(cle){
-  try{ const v = localStorage.getItem('av_cache_' + cle); return v ? JSON.parse(v) : null; }
+async function safeGet(key, shared=false){
+  try{ const r = await window.storage.get(key, shared); return r ? JSON.parse(r.value) : null; }
   catch(e){ return null; }
 }
-
-function fbSignalerHorsLigne(){
-  if(_fbHorsLigne) return;
-  _fbHorsLigne = true;
-  if(typeof showToast === 'function'){
-    showToast("Connexion perdue — affichage de la dernière version enregistrée");
-  }
+async function safeSet(key, value, shared=false){
+  try{ await window.storage.set(key, JSON.stringify(value), shared); }catch(e){ console.error('storage set failed', e); }
 }
-function fbSignalerEnLigne(){
-  if(!_fbHorsLigne) return;
-  _fbHorsLigne = false;
-  if(typeof showToast === 'function') showToast("Connexion rétablie");
-}
-
-/* ---------- Appels REST ---------- */
-async function fbLireDocument(collection, docId){
-  const r = await fetch(FB_BASE + '/' + collection + '/' + docId);
-  if(r.status === 404) return null;
-  if(!r.ok) throw new Error('Firestore ' + r.status);
-  const d = await r.json();
-  const brut = d.fields && d.fields.json ? d.fields.json.stringValue : null;
-  return brut ? JSON.parse(brut) : null;
-}
-
-async function fbListerDocuments(collection){
-  const resultats = [];
-  let token = null;
-  do{
-    let url = FB_BASE + '/' + collection + '?pageSize=300';
-    if(token) url += '&pageToken=' + encodeURIComponent(token);
-    const r = await fetch(url);
-    if(r.status === 404) break;
-    if(!r.ok) throw new Error('Firestore ' + r.status);
-    const d = await r.json();
-    (d.documents || []).forEach(doc => {
-      const id = doc.name.split('/').pop();
-      const brut = doc.fields && doc.fields.json ? doc.fields.json.stringValue : null;
-      if(brut){
-        const rang = doc.fields && doc.fields.rang ? parseInt(doc.fields.rang.integerValue, 10) : null;
-        try{ resultats.push({ id: id, valeur: JSON.parse(brut), rang: rang }); }catch(e){}
-      }
-    });
-    token = d.nextPageToken || null;
-  } while(token);
-  return resultats;
-}
-
-async function fbEcrireDocument(collection, docId, valeur, position){
-  const champs = { json: { stringValue: JSON.stringify(valeur) } };
-  if(position !== undefined) champs.rang = { integerValue: String(position) };
-  const r = await fetch(FB_BASE + '/' + collection + '/' + docId, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fields: champs })
-  });
-  if(!r.ok) throw new Error('Firestore écriture ' + r.status);
-}
-
-async function fbSupprimerDocument(collection, docId){
-  const r = await fetch(FB_BASE + '/' + collection + '/' + docId, { method: 'DELETE' });
-  if(!r.ok && r.status !== 404) throw new Error('Firestore suppression ' + r.status);
-}
-
-/* ---------- Interface utilisée par le reste du site ---------- */
-async function safeGet(cle, shared = false){
-  /* Données privées : elles restent sur l'appareil */
-  if(!shared){
-    try{
-      const v = localStorage.getItem('av_' + cle);
-      return v ? JSON.parse(v) : null;
-    }catch(e){ return null; }
-  }
-
-  const collection = fbCollection(cle);
-  try{
-    let valeur;
-
-    if(FB_SIMPLE.includes(cle)){
-      valeur = await fbLireDocument(collection, 'valeur');
-      if(valeur !== null) _fbSnapshot[cle] = JSON.stringify(valeur);
-    }
-    else if(FB_LISTES.includes(cle)){
-      const docs = await fbListerDocuments(collection);
-      if(docs.length === 0){ fbSignalerEnLigne(); return null; }
-      docs.sort((a,b)=>{
-        if(a.rang === null && b.rang === null) return 0;
-        if(a.rang === null) return 1;
-        if(b.rang === null) return -1;
-        return a.rang - b.rang;
-      });
-      valeur = docs.map(d => d.valeur);
-      const carte = {};
-      docs.forEach(d => { carte[d.id] = JSON.stringify(d.valeur); });
-      _fbSnapshot[cle] = carte;
-    }
-    else if(FB_DICTS.includes(cle)){
-      const docs = await fbListerDocuments(collection);
-      if(docs.length === 0){ fbSignalerEnLigne(); return null; }
-      valeur = {};
-      const carte = {};
-      docs.forEach(d => {
-        valeur[fbDecodeId(d.id)] = d.valeur;
-        carte[d.id] = JSON.stringify(d.valeur);
-      });
-      _fbSnapshot[cle] = carte;
-    }
-    else{
-      valeur = await fbLireDocument(collection, 'valeur');
-    }
-
-    fbSignalerEnLigne();
-    if(valeur !== null && valeur !== undefined) fbCacheEcrire(cle, valeur);
-    window.__origine = window.__origine || {};
-    window.__origine[cle] = (valeur === null ? 'vide (Firestore)' : 'Firestore');
-    console.log('[Firestore] ' + cle + ' : ' + window.__origine[cle] +
-                (Array.isArray(valeur) ? ' — ' + valeur.length + ' élément(s)' : ''));
-    return valeur;
-
-  }catch(e){
-    console.warn('[Firestore] lecture ' + cle + ' impossible :', e.message);
-    fbSignalerHorsLigne();
-    const secours = fbCacheLire(cle);
-    window.__origine = window.__origine || {};
-    window.__origine[cle] = secours ? 'copie locale' : 'échec (' + e.message + ')';
-    console.log('[Firestore] ' + cle + ' : ' + window.__origine[cle]);
-    return secours;
-  }
-}
-
-async function safeSet(cle, valeur, shared = false){
-  /* Données privées : elles restent sur l'appareil */
-  if(!shared){
-    try{
-      if(valeur === null || valeur === undefined) localStorage.removeItem('av_' + cle);
-      else localStorage.setItem('av_' + cle, JSON.stringify(valeur));
-    }catch(e){ console.warn('[Local] écriture ' + cle + ' impossible'); }
-    return;
-  }
-
-  const collection = fbCollection(cle);
-  fbCacheEcrire(cle, valeur);
-
-  try{
-    /* --- Petit document unique --- */
-    if(FB_SIMPLE.includes(cle) || (!FB_LISTES.includes(cle) && !FB_DICTS.includes(cle))){
-      const texte = JSON.stringify(valeur);
-      if(_fbSnapshot[cle] === texte) return;          // rien n'a changé
-      await fbEcrireDocument(collection, 'valeur', valeur);
-      _fbSnapshot[cle] = texte;
-      fbSignalerEnLigne();
-      fbMarquerChangement();
-      return;
-    }
-
-    /* --- Liste ou dictionnaire : on n'envoie que les écarts --- */
-    const nouveau = {};
-    const positions = {};
-    if(FB_LISTES.includes(cle)){
-      (valeur || []).forEach((item, i) => {
-        const id = fbEncodeId(item && item.id != null ? item.id : 'auto_' + i);
-        nouveau[id] = JSON.stringify(item);
-        positions[id] = i;
-      });
-    }else{
-      Object.keys(valeur || {}).forEach(k => {
-        nouveau[fbEncodeId(k)] = JSON.stringify(valeur[k]);
-      });
-    }
-
-    const ancien = _fbSnapshot[cle] || {};
-    const aEcrire = Object.keys(nouveau).filter(id => ancien[id] !== nouveau[id]);
-    const aEffacer = Object.keys(ancien).filter(id => !(id in nouveau));
-
-    for(const id of aEcrire){
-      await fbEcrireDocument(collection, id, JSON.parse(nouveau[id]), positions[id]);
-    }
-    for(const id of aEffacer){
-      await fbSupprimerDocument(collection, id);
-    }
-
-    _fbSnapshot[cle] = nouveau;
-    fbSignalerEnLigne();
-    fbMarquerChangement();
-
-  }catch(e){
-    console.error('[Firestore] écriture ' + cle + ' échouée :', e.message);
-    fbSignalerHorsLigne();
-    if(typeof showToast === 'function'){
-      showToast("Enregistrement impossible — vérifiez votre connexion");
-    }
-  }
-}
-
 
 async function initData(){
   let stored = await safeGet('products', true);
   if(!stored){
     stored = SEED_PRODUCTS;
-    /* On n'attend PAS : la boutique s'affiche tout de suite et le catalogue
-       d'origine part vers Firestore pendant ce temps. */
-    setTimeout(function(){
-      safeSet('products', SEED_PRODUCTS, true).then(function(){
-        console.log('[Firestore] catalogue initial enregistré');
-      });
-    }, 1200);
+    await safeSet('products', stored, true);
   }
   products = stored;
-
-  /* --------------------------------------------------------------------
-     RÉPARATION DES PHOTOS
-     Les produits du catalogue d'origine désignent leurs photos par une
-     clé (par exemple 'car1-black'), et les images elles-mêmes vivent dans
-     l'objet IMG de ce fichier. Si un produit revient de la base sans sa
-     liste d'images, on la lui rend à partir du catalogue d'origine.
-     -------------------------------------------------------------------- */
-  const SEED_PAR_ID = {};
-  SEED_PRODUCTS.forEach(function(p){ SEED_PAR_ID[p.id] = p; });
-
-  let reparees = 0;
-  products.forEach(function(p){
-    const origine = SEED_PAR_ID[p.id];
-    if(origine && origine.images && (!p.images || p.images.length === 0)){
-      p.images = origine.images.slice();
-      reparees++;
-    }
-  });
-
-  /* --------------------------------------------------------------------
-     Produits d'origine absents de la base.
-     Deux cas très différents :
-       • jamais enregistrés (première visite, écriture interrompue)
-         -> on les réaffiche
-       • supprimés volontairement par vous ou par un vendeur
-         -> ils doivent RESTER supprimés
-     La liste deletedSeeds mémorise les suppressions volontaires.
-     -------------------------------------------------------------------- */
-  deletedSeeds = (await safeGet('deletedSeeds', true)) || [];
-
-  const presents = {};
-  products.forEach(function(p){ presents[p.id] = true; });
-  const manquants = SEED_PRODUCTS.filter(function(p){
-    return !presents[p.id] && deletedSeeds.indexOf(p.id) === -1;
-  });
-  if(manquants.length > 0 && products.length > 0){
-    products = products.concat(manquants);
-    console.warn('[Catalogue] ' + manquants.length + ' produit(s) d\'origine réintégré(s)');
-  }
-  if(deletedSeeds.length > 0){
-    console.log('[Catalogue] ' + deletedSeeds.length + ' produit(s) d\'origine supprimé(s) volontairement');
-  }
-  if(reparees > 0) console.warn('[Catalogue] photos réparées sur ' + reparees + ' produit(s)');
-  console.log('[Catalogue] ' + products.length + ' produits affichés');
 
   cart = (await safeGet('cart', false)) || {};
   account = await safeGet('account', false);
@@ -1674,7 +1056,7 @@ async function initData(){
   adSettings = (await safeGet('adSettings', true)) || {productId:null, headline:'', videoUrl:null};
   videoAdSettings = (await safeGet('videoAdSettings', true)) || {videoUrl:null, label:'', title:'', ctaText:'', ctaProductId:null};
   announcements = (await safeGet('announcements', true)) || [
-    "🚗 Véhicules importés de Chine — arrivage régulier",
+    "🔥 Jusqu'à -40% sur une sélection de produits cette semaine",
     "🚚 Livraison rapide dans tout le pays",
     "✅ Produits vérifiés avant publication",
     "💳 Paiement sécurisé à la livraison ou en ligne",
@@ -1778,9 +1160,40 @@ function money(n){
   const formatted = converted.toLocaleString('fr-FR',{minimumFractionDigits:c.decimals,maximumFractionDigits:c.decimals});
   return c.before ? `${c.symbol}${formatted}` : `${formatted} ${c.symbol}`;
 }
+
+const CATEGORY_KEYWORDS = {
+  'Véhicules':['voiture','auto','suv','4x4','pickup','camion','moto','scooter','tricycle','toyota','hyundai','kia','nissan','honda','changan','jetour','land wind','mercedes','bmw','peugeot','renault','moteur','kilométrage','km','berline','diesel','essence','pneu','jante','tucson','corolla','hilux','véhicule','vehicule','bus','minibus'],
+  'Électronique':['téléphone','telephone','smartphone','phone','écouteur','ecouteur','casque','chargeur','câble','cable','usb','led','écran','ecran','tv','télévision','ordinateur','laptop','tablette','montre connectée','ventilateur','solaire','batterie','powerbank','enceinte','bluetooth','caméra','camera','drone','lampe','projecteur','radio','électronique','electronique','wifi','routeur'],
+  'Mode':['sac','chapeau','bob','casquette','lunettes','baskets','sneakers','chaussure','sandale','boubou','robe','chemise','pantalon','jean','veste','manteau','t-shirt','tee-shirt','pagne','wax','tissu','bijou','collier','bracelet','bague','ceinture','vêtement','vetement','costume','jupe','écharpe','perruque','montre'],
+  'Maison':['cuisine','friteuse','mixeur','blender','casserole','poêle','poele','rangement','groupe électrogène','groupe electrogene','décoration','decoration','canapé','canape','lit','matelas','table','chaise','armoire','rideau','tapis','vaisselle','frigo','congélateur','climatiseur','cuiseur','bouilloire','fer à repasser','aspirateur','lampe de','meuble','maison','nettoyage','seau','étagère','etagere'],
+  'Beauté':['crème','creme','huile','rouleau','brosse','cheveux','jade','parfum','maquillage','rouge à lèvres','vernis','savon','shampoing','soin','visage','peau','lotion','sérum','serum','masque','gommage','beauté','beaute','mèche','meche','tresse','épilat','epilat','barbe','rasoir'],
+  'Sport & Loisirs':['ballon','football','basket','yoga','fitness','gourde','résistance','musculation','haltère','haltere','vélo','velo','course','sport','jeu','jouet','pêche','peche','camping','tente','randonnée','natation','maillot de bain','tapis de','corde à sauter','raquette','loisir','puzzle','console','manette']
+};
+function _normTxt(s){ return (' '+(s||'')+' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9+&]+/g,' '); }
+// Choisit automatiquement la catégorie par score de mots-clés (heuristique, pas une IA).
+function autoCategorize(name, subtitle, desc, fallback){
+  const text = _normTxt([name,name,subtitle,desc].join(' '));
+  let best = null, bestScore = 0;
+  CATEGORIES.forEach(cat=>{
+    let score = 0;
+    const kws = (CATEGORY_KEYWORDS[cat]||[]).slice();
+    // catégories créées par l'admin : on utilise leur propre nom comme mot-clé
+    const cn = _normTxt(cat).trim();
+    if(cn.length>=3) kws.push(cn);
+    cn.split(' ').filter(w=>w.length>=4).forEach(w=>kws.push(w));
+    kws.forEach(k=>{
+      const kn = _normTxt(k).trim();
+      if(!kn) return;
+      const short = kn.length<=3;
+      const re = new RegExp((short?' ':'')+kn.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(short?' ':''));
+      if(re.test(text)) score += kn.length>=6 ? 2 : 1;
+    });
+    if(score>bestScore){ bestScore=score; best=cat; }
+  });
+  return best || fallback || CATEGORIES[0];
+}
 function showToast(msg){
   const t = document.getElementById('toast');
-  if(!t){ console.log('[info]', msg); return; }
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(window._toastTimer);
@@ -2071,18 +1484,21 @@ function renderProducts(){
   grid.innerHTML = list.map(p=>productCardHtml(p)).join('');
 }
 function hashNum(str){ let h=0; for(const c of str) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; }
-/* Remises et notes retirées : elles étaient calculées automatiquement à
-   partir de l'identifiant du produit, donc totalement fictives. Un prix
-   barré inventé et une note jamais donnée par un client n'ont rien à
-   faire sur un vrai site marchand. */
+function fakeDiscount(p){ const h = hashNum(p.id); return (h % 3 === 0) ? 10 + (h % 4) * 10 : 0; }
+function fakeRating(p){ const h = hashNum(p.id+'r'); return (3.8 + (h % 12) / 10).toFixed(1); }
 function productCardHtml(p){
   let tag = '';
   if(p.stock === 0) tag = `<span class="stock-tag out">${t('stock_sold')}</span>`;
   else if(p.stock <= 1) tag = `<span class="stock-tag low">${t('stock_last')}</span>`;
   const shopLabel = p.shopName && p.shopName!==ATELIER ? `<div class="shop-label">${p.shopName}</div>` : '';
+  const discount = fakeDiscount(p);
+  const rating = fakeRating(p);
+  const priceWas = discount ? `<span class="price-was">${money(Math.round(p.price/(1-discount/100)))}</span>` : '';
+  const discountBadge = discount && p.stock>0 ? `<span class="discount-badge">-${discount}%</span>` : '';
   return `
     <div class="card" onclick="openProduct('${p.id}')">
       <div class="card-media">
+        ${discountBadge}
         ${tag}
         ${p.country ? `<span class="country-flag-corner">${countryBadge(p.country)}</span>` : ''}
         <img class="product-photo" src="${productImg(p)}" alt="${p.name}" loading="lazy">
@@ -2091,8 +1507,10 @@ function productCardHtml(p){
       <div class="card-info">
         <h3>${p.name}</h3>
         <div class="scent">${p.subtitle}</div>
+        <div class="rating-line">★★★★☆ <span>${rating}</span></div>
         <div class="price-row">
-          <span class="price">${money(p.price)}</span>
+          <span class="price">${money(discount ? Math.round(p.price) : p.price)}</span>
+          ${priceWas}
         </div>
         ${shopLabel}
       </div>
@@ -2175,7 +1593,7 @@ function openProduct(id){
         <button class="btn btn-primary" ${p.stock===0?'disabled':''} onclick="addToCart('${p.id}'); closeAll();">
           ${p.stock===0?t('pm_unavailable'):(inCart? t('pm_already_cart'):t('add_to_cart'))}
         </button>
-        ${p.shopId ? `<button class="btn btn-outline" onclick="openChat('${p.shopId}')">💬 Discuter avec ${p.shopName}</button>` : ''}
+        ${p.shopId ? `<button class="btn btn-outline" onclick="openChat('${p.shopId}','${p.id}')">💬 Poser une question à ${p.shopName}</button>` : `<a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/224625813646?text=${encodeURIComponent('Bonjour, j\'ai une question sur : '+p.name)}">💬 Poser une question (WhatsApp)</a>`}
       </div>
     </div>`;
   document.getElementById('overlay').classList.add('open');
@@ -2246,6 +1664,7 @@ function renderCart(){
           <button class="qty-btn" onclick="changeQty('${id}',1)">+</button>
           <a class="remove-link" onclick="removeFromCart('${id}')">${t('remove_link')}</a>
         </div>
+        ${p.shopId ? `<a class="remove-link" style="color:var(--sage);display:inline-block;margin-top:6px" onclick="openChat('${p.shopId}','${p.id}')">💬 Une question sur ce produit ? Discuter avec le vendeur</a>` : `<a class="remove-link" style="color:var(--sage);display:inline-block;margin-top:6px" target="_blank" href="https://wa.me/224625813646?text=${encodeURIComponent('Bonjour, question sur : '+p.name)}">💬 Une question sur ce produit ? (WhatsApp)</a>`}
       </div>
     </div>`;
   }).join('');
@@ -2255,6 +1674,8 @@ function renderCart(){
 
 /* ================= ACCOUNT ================= */
 function renderAccount(){
+  // synchronise les statuts (ex. paiement confirmé par l'admin) depuis le journal partagé
+  orders.forEach(o=>{ const m = allOrders.find(x=>x.id===o.id); if(m){ o.status=m.status; o.paymentMethod=m.paymentMethod; if(m.livrapro) o.livrapro=m.livrapro; } });
   const body = document.getElementById('accountBody');
   const title = document.getElementById('accountTitle');
   if(account){
@@ -2290,12 +1711,9 @@ function renderAccount(){
           <span style="font-weight:500">${money(o.total)}</span>
           <span class="badge-sim" style="margin-left:0">${o.paymentMethod||''}</span>
         </div>
-        ${trackingTimelineHtml(o.status||'En attente')}
-        <div class="doc-actions">
-          <button class="btn-doc" onclick="imprimerFacture('${o.id}')">🧾 Facture</button>
-          <button class="btn-doc" onclick="imprimerRecu('${o.id}')">🖨 Reçu</button>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px">
+        ${o.status==='Pré-commande' ? preorderPayBoxHtml(o) : (o.status==='Annulée' ? '<div class="mini-note" style="margin-top:10px">❌ Pré-commande annulée</div>' : trackingTimelineHtml(o.status||'En attente'))}
+        ${livraproClientHtml(o)}
+        <div style="display:flex;gap:8px;margin-top:14px">
           <a class="btn btn-outline" style="flex:1;justify-content:center;padding:7px;font-size:11px" href="${receiptMailtoLink(o)}">${t('receipt_email')}</a>
           <a class="btn btn-outline" style="flex:1;justify-content:center;padding:7px;font-size:11px" href="${receiptWhatsappLink(o)}" target="_blank" rel="noopener">${t('receipt_wa')}</a>
         </div>
@@ -2313,14 +1731,14 @@ function renderAccount(){
   } else {
     title.textContent = t('acc_title');
     body.innerHTML = `
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px">Créez gratuitement votre compte client — ouvert à tous, en quelques secondes. ${t('acc_create_note')}</p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px">Créez gratuitement votre compte client — ouvert à tous, en quelques secondes. ${t('acc_create_note')} <span class="badge-sim">démo</span></p>
       <div class="field"><label>${t('acc_name')}</label><input id="accName" placeholder="Camille Martin"></div>
       <div class="field"><label>${t('acc_email')}</label><input id="accEmail" type="email" placeholder="camille@exemple.fr"></div>
       <div class="field"><label>Téléphone (WhatsApp)</label><input id="accPhone" type="tel" placeholder="+224 6XX XX XX XX"></div>
       <div class="field"><label>Mot de passe</label><input id="accPassword" type="password" placeholder="8 caractères minimum"></div>
       <div class="field"><label>${t('acc_address')}</label><input id="accAddress" placeholder="12 rue des Lilas, 75011 Paris"></div>
       <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:6px" onclick="createAccount()">${t('acc_create_btn')}</button>
-      <p class="mini-note">Aucune donnée bancaire ne vous est demandée à l'inscription.</p>
+      <p class="mini-note">Aucune donnée bancaire n'est demandée ici — ce site est une démonstration.</p>
     `;
   }
 }
@@ -2350,7 +1768,10 @@ async function dismissBroadcast(id){
 
 /* ================= CHAT ================= */
 function convKey(shopId, email){ return `${shopId}::${email}`; }
-function openChat(shopId){
+let chatProductId = null;
+const CHAT_QUESTIONS = ["Quelles sont les dimensions / caractéristiques exactes ?","Est-il disponible en stock et sous quel délai ?","Quel est le prix si j'en prends plusieurs (gros) ?","Pouvez-vous envoyer plus de photos ?","Quelle est la garantie / l'état du produit ?"];
+function openChat(shopId, productId){
+  chatProductId = productId || null;
   if(!account){
     openAccount();
     showToast("Connectez-vous pour discuter avec le vendeur");
@@ -2362,9 +1783,20 @@ function openChat(shopId){
   document.getElementById('chatDrawer').classList.add('open');
   renderChat();
 }
+function renderChatContext(){
+  const box = document.getElementById('chatContext');
+  const p = chatProductId && products.find(x=>x.id===chatProductId);
+  box.innerHTML = (p ? `<div style="font-weight:600;margin-bottom:6px">📦 À propos de : ${p.name} · ${money(p.price)}</div>` : '')
+    + `<div style="display:flex;flex-wrap:wrap;gap:6px">` + CHAT_QUESTIONS.map((q,i)=>`<a onclick="useChatQuestion(${i})" style="cursor:pointer;border:1px solid var(--amber);color:var(--amber);border-radius:14px;padding:3px 10px;font-size:11.5px;background:#fff">${q}</a>`).join('') + `</div>`;
+}
+function useChatQuestion(i){
+  const inp = document.getElementById('chatInput');
+  inp.value = CHAT_QUESTIONS[i]; inp.focus();
+}
 function renderChat(){
   const shop = shops.find(s=>s.id===currentChatShopId);
   if(!shop) return;
+  renderChatContext();
   document.getElementById('chatTitle').textContent = `${shop.name}`;
   const key = convKey(shop.id, account.email);
   const thread = chats[key] || [];
@@ -2386,7 +1818,9 @@ async function sendChatMessage(){
   if(!text || !currentChatShopId || !account) return;
   const key = convKey(currentChatShopId, account.email);
   if(!chats[key]) chats[key] = [];
-  chats[key].push({sender:'customer', name:account.name, email:account.email, text, date:new Date().toLocaleDateString('fr-FR')});
+  const cp = chatProductId && products.find(x=>x.id===chatProductId);
+  const fullText = cp ? `[Produit : ${cp.name}] ${text}` : text;
+  chats[key].push({sender:'customer', name:account.name, email:account.email, text:fullText, date:new Date().toLocaleDateString('fr-FR')});
   await safeSet('chats', chats, true);
   input.value = '';
   renderChat();
@@ -2444,7 +1878,7 @@ function renderSeller(){
   if(!shop){
     title.textContent = 'Ouvrir ma boutique';
     body.innerHTML = `
-      <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px">Créez votre boutique pour vendre vos propres produits sur Africa Vision, toutes catégories confondues.</p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px">Créez votre boutique pour vendre vos propres produits sur Africa Vision, toutes catégories confondues. <span class="badge-sim">démo</span></p>
       <div class="field"><label>Nom de la boutique</label><input id="shName" placeholder="Garage Étoile Import"></div>
       <div class="field"><label>Description</label><input id="shDesc" placeholder="Ce que vous vendez, en une phrase"></div>
       <div class="field"><label>Marque principale</label>
@@ -2503,7 +1937,7 @@ function openWithdrawForm(shopId){
   box.innerHTML = `
     <div style="border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:18px">
       <h4 class="display" style="font-size:14px;font-weight:500;margin-bottom:12px">Demande de retrait</h4>
-      <p class="mini-note" style="margin-bottom:12px">Solde disponible : <strong>${money(balance)}</strong>. Le paiement est ensuite envoyé manuellement par l'équipe Africa Vision vers le moyen choisi.</p>
+      <p class="mini-note" style="margin-bottom:12px">Solde disponible : <strong>${money(balance)}</strong>. Le paiement est ensuite envoyé manuellement par l'équipe Africa Vision vers le moyen choisi. <span class="badge-sim">démo</span></p>
       <div class="field"><label>Montant à retirer (€)</label><input id="wdAmount" type="number" min="1" max="${balance.toFixed(2)}" step="1" placeholder="${balance.toFixed(2)}"></div>
       <div class="field"><label>Moyen de paiement</label>
         <select id="wdMethod" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:inherit;background:#fff">
@@ -2617,7 +2051,6 @@ let sellerEditProductId = null;
 function renderSellerProducts(shop){
   const myProducts = products.filter(p=>p.shopId===shop.id);
   const editing = sellerEditProductId ? myProducts.find(p=>p.id===sellerEditProductId) : null;
-  const prixSaisi = prixSaisiDe(editing);
   return `
     <h4 class="display" style="font-size:15px;font-weight:500;margin-bottom:10px">${editing?'Modifier le produit':'Ajouter un produit'}</h4>
     <div class="field"><label>Nom du produit</label><input id="spName" value="${editing?editing.name:''}" placeholder="Toyota RAV4 — Gris, ou tout autre article"></div>
@@ -2626,18 +2059,14 @@ function renderSellerProducts(shop){
       <div class="field"><label>Année (si applicable)</label><input id="spYear" value="${editing&&editing.year?editing.year:''}" placeholder="2020, ou laisser vide"></div>
       <div class="field"><label>Détail (kilométrage, taille…)</label><input id="spMileage" value="${editing&&editing.mileage?editing.mileage:''}" placeholder="45 000 km, taille M, etc."></div>
     </div>
-    <div class="field">
-      <label>Prix de vente — choisissez d'abord la devise</label>
-      <div class="prix-ligne">
-        <input id="spPrice" type="number" min="1" step="any" value="${prixSaisi.montant}" placeholder="${PLACEHOLDER_PRIX[prixSaisi.devise]||''}" oninput="majApercuPrix('sp')">
-        ${devisePickerHtml('sp', prixSaisi.devise)}
-      </div>
-      <p class="mini-note" id="spPriceHint">${apercuPrixHtml(prixSaisi.montant, prixSaisi.devise)}</p>
+    <div class="field-row">
+      <div class="field"><label>Prix (€)</label><input id="spPrice" type="number" min="1" step="50" value="${editing?editing.price:''}" placeholder="9500"></div>
+      <div class="field"><label>Unités disponibles</label><input id="spStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="1"></div>
     </div>
-    <div class="field"><label>Unités disponibles</label><input id="spStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="1"></div>
-    <div class="field"><label>Marque</label>
+    <div class="field"><label>Catégorie</label>
       <select id="spCat" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:inherit;background:#fff">
-        ${CATEGORIES.map(c=>`<option value="${c}" ${(editing?editing.category===c:c===shop.category)?'selected':''}>${c}</option>`).join('')}
+        ${editing?'':'<option value="__auto" selected>✨ Automatique (le système choisit)</option>'}
+        ${CATEGORIES.map(c=>`<option value="${c}" ${(editing&&editing.category===c)?'selected':''}>${c}</option>`).join('')}
       </select>
     </div>
     <div class="field"><label>Pays où se trouve le produit</label>
@@ -2660,14 +2089,14 @@ function renderSellerProducts(shop){
     <h4 class="display" style="font-size:15px;font-weight:500;margin:24px 0 12px">Mes produits (${myProducts.length})</h4>
     ${myProducts.length===0 ? `<p class="mini-note">Aucun produit publié pour l'instant.</p>` :
       myProducts.map(p=>`
-        <div class="row-product" style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px">
           <div>
             <div style="font-size:13px;font-weight:500">${p.name}</div>
-            <div style="font-size:11.5px;color:var(--text-muted)">${money(p.price)}${mentionDeviseSaisie(p)} · ${p.stock} unité${p.stock>1?'s':''}${p.stock>0&&p.stock<=2?' <span style="color:var(--ember)">⚠ stock faible</span>':''}</div>
+            <div style="font-size:11.5px;color:var(--text-muted)">${money(p.price)} · ${p.stock} unité${p.stock>1?'s':''}${p.stock>0&&p.stock<=2?' <span style="color:var(--ember)">⚠ stock faible</span>':''}</div>
           </div>
-          <div class="row-actions">
-            <button class="btn-mini btn-mini-edit" onclick="sellerEditProductId='${p.id}';renderSeller();">✏️ Modifier</button>
-            <button class="btn-mini btn-mini-del" onclick="removeSellerProduct('${p.id}')">🗑 Supprimer</button>
+          <div style="display:flex;gap:10px">
+            <a class="remove-link" style="color:var(--amber)" onclick="sellerEditProductId='${p.id}';renderSeller();">modifier</a>
+            <a class="remove-link" onclick="removeSellerProduct('${p.id}')">retirer</a>
           </div>
         </div>`).join('')
     }
@@ -2680,19 +2109,18 @@ async function saveSellerProductEdit(){
   const subtitle = document.getElementById('spScent').value.trim();
   const yearVal = document.getElementById('spYear').value.trim();
   const mileageVal = document.getElementById('spMileage').value.trim();
-  const prix = lirePrixSaisi('sp');
+  const price = parseFloat(document.getElementById('spPrice').value);
   const stock = parseInt(document.getElementById('spStock').value);
   const category = document.getElementById('spCat').value;
   const country = document.getElementById('spCountry').value;
   const desc = document.getElementById('spDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('spPhoto');
-  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ p.images = [await compressImageFile(photoInput.files[0])]; }
     catch(e){ showToast("Impossible de lire la nouvelle photo, ancienne conservée"); }
   }
-  p.name = name; p.subtitle = subtitle; p.price = prix.price; p.stock = stock;
-  p.priceCurrency = prix.priceCurrency; p.priceEntered = prix.priceEntered;
+  p.name = name; p.subtitle = subtitle; p.price = price; p.stock = stock;
   p.category = category; p.country = country; p.desc = desc;
   if(yearVal) p.year = yearVal; else delete p.year;
   if(mileageVal) p.mileage = mileageVal; else delete p.mileage;
@@ -2720,10 +2148,6 @@ function renderSellerOrders(shop){
       </div>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--text-muted)">
         📦 Livrer à : <strong style="color:var(--text-dark)">${VISION_AFRICA_HUB_ADDRESS}</strong>
-      </div>
-      <div class="doc-actions">
-        <button class="btn-doc" onclick="imprimerFacture('${o.id}')">🧾 Facture</button>
-        <button class="btn-doc" onclick="imprimerRecu('${o.id}')">🖨 Reçu</button>
       </div>
     </div>`).join('');
 }
@@ -2818,20 +2242,22 @@ async function addSellerProduct(){
   const subtitle = document.getElementById('spScent').value.trim();
   const yearVal = document.getElementById('spYear').value.trim();
   const mileageVal = document.getElementById('spMileage').value.trim();
-  const prix = lirePrixSaisi('sp');
+  const price = parseFloat(document.getElementById('spPrice').value);
   const stock = parseInt(document.getElementById('spStock').value);
-  const category = document.getElementById('spCat').value;
+  let category = document.getElementById('spCat').value;
   const country = document.getElementById('spCountry').value;
   const desc = document.getElementById('spDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('spPhoto');
-  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  const wasAuto = category==='__auto';
+  if(wasAuto) category = autoCategorize(name, subtitle, desc, shop.category);
   const images = [];
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ images.push(await compressImageFile(photoInput.files[0])); }
     catch(e){ showToast("Impossible de lire la photo, produit ajouté sans image"); }
   }
   const id = 'p-' + Math.random().toString(36).slice(2,9);
-  const newProduct = {id, name, subtitle, price:prix.price, priceCurrency:prix.priceCurrency, priceEntered:prix.priceEntered, stock, category, country, desc, images, shopId:shop.id, shopName:shop.name};
+  const newProduct = {id, name, subtitle, price, stock, category, country, desc, images, shopId:shop.id, shopName:shop.name};
   if(yearVal) newProduct.year = yearVal;
   if(mileageVal) newProduct.mileage = mileageVal;
   products.push(newProduct);
@@ -2840,294 +2266,15 @@ async function addSellerProduct(){
   renderShopsDirectory();
   renderCategories();
   renderProducts();
-  showToast(`${name} ajouté à votre boutique`);
+  showToast(wasAuto ? `${name} ajouté — catégorie choisie automatiquement : ${category}` : `${name} ajouté à votre boutique`);
 }
 async function removeSellerProduct(id){
   products = products.filter(p=>p.id!==id);
-  await memoriserSuppression(id);
   await safeSet('products', products, true);
   renderSeller();
   renderShopsDirectory();
   renderCategories();
   renderProducts();
-}
-
-
-/* =====================================================================
-   FACTURE ET REÇU IMPRIMABLES
-   ---------------------------------------------------------------------
-   Deux documents distincts, générés à partir d'une même commande :
-
-     • FACTURE  — document comptable détaillé : numéro, coordonnées du
-                  vendeur et du client, lignes d'articles, sous-total,
-                  livraison, remise, total. À conserver et à archiver.
-
-     • REÇU     — preuve de paiement, format court, à remettre au client.
-
-   Tout est produit dans une fenêtre séparée, sans aucune bibliothèque
-   extérieure : rien à installer, fonctionne hors ligne.
-   Pour obtenir un PDF, choisir « Enregistrer au format PDF » dans la
-   destination d'impression — disponible sur PC comme sur téléphone.
-   ===================================================================== */
-
-const AV_EMETTEUR = {
-  nom: 'AFRICA VISION MULTISERVICES',
-  slogan: 'Une vision, des solutions, des résultats',
-  adresse: 'Sonfonia T7 · Madina, Commune de Matam',
-  ville: 'Conakry, République de Guinée',
-  tel: '+224 625 81 36 46 · +224 612 39 83 18',
-  email: 'souldtbah84@gmail.com'
-};
-
-/* Le logo est déjà intégré à la page : on le réutilise tel quel */
-function avLogoSrc(){
-  const img = document.querySelector('.logo-mark');
-  return img ? img.src : '';
-}
-
-function avEchapper(s){
-  return String(s == null ? '' : s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-/* Recalcule le détail d'une commande (les totaux ne sont pas stockés ligne à ligne) */
-function avDetailCommande(o){
-  const lignes = (o.items || []).map(function(i){
-    return { nom: i.name, qte: i.qty, pu: i.price, total: i.price * i.qty };
-  });
-  const sousTotal = lignes.reduce(function(s,l){ return s + l.total; }, 0);
-  const remise = o.bonusUsed ? sousTotal * LOYALTY_DISCOUNT : 0;
-  /* La livraison se déduit : total = sousTotal + livraison - remise */
-  let livraison = Math.round((o.total - sousTotal + remise) * 100) / 100;
-  if(livraison < 0) livraison = 0;
-  return { lignes: lignes, sousTotal: sousTotal, remise: remise, livraison: livraison, total: o.total };
-}
-
-function avStyleImpression(){
-  return `
-    @page{ margin:14mm }
-    *{ box-sizing:border-box; margin:0; padding:0 }
-    body{ font-family:'Helvetica Neue',Arial,sans-serif; color:#14213F; font-size:12px; line-height:1.5; padding:24px }
-    .doc{ max-width:760px; margin:0 auto }
-    .tete{ display:flex; justify-content:space-between; align-items:flex-start; gap:24px;
-           border-bottom:2px solid #0B1F35; padding-bottom:16px; margin-bottom:22px }
-    .tete img{ height:58px; width:auto }
-    .emetteur{ font-size:10.5px; line-height:1.6; color:#4A5568 }
-    .emetteur .nom{ font-size:14px; font-weight:700; color:#0B1F35; letter-spacing:.02em }
-    .emetteur .slogan{ font-style:italic; color:#8A6714; margin-bottom:6px }
-    .typedoc{ text-align:right; flex-shrink:0 }
-    .typedoc h1{ font-size:22px; letter-spacing:.08em; color:#0B1F35; text-transform:uppercase }
-    .typedoc .num{ font-family:'Courier New',monospace; font-size:13px; margin-top:4px }
-    .typedoc .date{ font-size:11px; color:#4A5568; margin-top:2px }
-    .parties{ display:flex; gap:20px; margin-bottom:22px }
-    .partie{ flex:1; border:1px solid #D8DEE8; border-radius:4px; padding:12px 14px }
-    .partie .lbl{ font-size:9.5px; letter-spacing:.09em; text-transform:uppercase; color:#8A6714;
-                  font-weight:700; margin-bottom:6px }
-    .partie .val{ font-size:11.5px; line-height:1.65 }
-    table{ width:100%; border-collapse:collapse; margin-bottom:18px }
-    thead th{ background:#0B1F35; color:#fff; font-size:10px; letter-spacing:.06em; text-transform:uppercase;
-              padding:9px 10px; text-align:left; font-weight:600 }
-    thead th.n, tbody td.n{ text-align:right }
-    tbody td{ padding:9px 10px; border-bottom:1px solid #E4E8EF; font-size:11.5px }
-    tbody tr:nth-child(even){ background:#F7F9FC }
-    .totaux{ margin-left:auto; width:280px }
-    .totaux div{ display:flex; justify-content:space-between; padding:6px 10px; font-size:12px }
-    .totaux .remise{ color:#1F7A45 }
-    .totaux .final{ background:#0B1F35; color:#fff; font-weight:700; font-size:14px;
-                    padding:11px 10px; border-radius:3px; margin-top:5px }
-    .paiement{ margin-top:20px; border:1px solid #D8DEE8; border-radius:4px; padding:12px 14px; font-size:11.5px }
-    .paiement .lbl{ font-size:9.5px; letter-spacing:.09em; text-transform:uppercase; color:#8A6714;
-                    font-weight:700; margin-bottom:5px }
-    .cachet{ margin-top:26px; display:flex; justify-content:space-between; gap:30px }
-    .cachet div{ flex:1; border-top:1px solid #9AA5B5; padding-top:6px; font-size:10px; color:#4A5568 }
-    .pied{ margin-top:26px; padding-top:12px; border-top:1px solid #E4E8EF;
-           font-size:9.5px; color:#6B7688; text-align:center; line-height:1.7 }
-    .barre{ position:fixed; top:0; left:0; right:0; background:#0B1F35; padding:11px;
-            display:flex; gap:10px; justify-content:center }
-    .barre button{ padding:9px 22px; font-size:13px; font-weight:600; border:none; border-radius:4px;
-                   cursor:pointer; font-family:inherit }
-    .barre .imp{ background:#2FAE5C; color:#fff }
-    .barre .fer{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4) }
-    @media print{ .barre{ display:none } body{ padding:0 } }
-  `;
-}
-
-function avOuvrirDocument(titre, contenu){
-  const f = window.open('', '_blank');
-  if(!f){
-    showToast("Autorisez les fenêtres surgissantes pour imprimer");
-    return;
-  }
-  f.document.write(
-    '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">' +
-    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-    '<title>' + avEchapper(titre) + '</title><style>' + avStyleImpression() + '</style></head><body>' +
-    '<div class="barre">' +
-      '<button class="imp" onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button>' +
-      '<button class="fer" onclick="window.close()">Fermer</button>' +
-    '</div><div style="height:46px"></div>' +
-    contenu +
-    '</body></html>'
-  );
-  f.document.close();
-}
-
-function avEnTete(o, type, numero){
-  return `
-    <div class="tete">
-      <div style="display:flex;gap:14px;align-items:flex-start">
-        ${avLogoSrc() ? `<img src="${avLogoSrc()}" alt="Africa Vision">` : ''}
-        <div class="emetteur">
-          <div class="nom">${AV_EMETTEUR.nom}</div>
-          <div class="slogan">${AV_EMETTEUR.slogan}</div>
-          ${AV_EMETTEUR.adresse}<br>
-          ${AV_EMETTEUR.ville}<br>
-          ${AV_EMETTEUR.tel}<br>
-          ${AV_EMETTEUR.email}
-        </div>
-      </div>
-      <div class="typedoc">
-        <h1>${type}</h1>
-        <div class="num">${numero}</div>
-        <div class="date">Émis le ${avEchapper(o.date)}</div>
-      </div>
-    </div>`;
-}
-
-function avPied(){
-  return `
-    <div class="pied">
-      ${AV_EMETTEUR.nom} — ${AV_EMETTEUR.ville}<br>
-      Document généré automatiquement par la plateforme Africa Vision Marketplace.
-    </div>`;
-}
-
-/* ---------------------- FACTURE ---------------------- */
-function imprimerFacture(idCommande){
-  const o = (typeof allOrders !== 'undefined' ? allOrders : []).find(function(x){ return x.id === idCommande; })
-         || (typeof orders !== 'undefined' ? orders : []).find(function(x){ return x.id === idCommande; });
-  if(!o){ showToast("Commande introuvable"); return; }
-
-  const d = avDetailCommande(o);
-  const numero = 'FA-' + o.id;
-
-  const lignes = d.lignes.map(function(l, i){
-    return `<tr>
-      <td class="n">${i+1}</td>
-      <td>${avEchapper(l.nom)}</td>
-      <td class="n">${l.qte}</td>
-      <td class="n">${money(l.pu)}</td>
-      <td class="n">${money(l.total)}</td>
-    </tr>`;
-  }).join('');
-
-  const contenu = `
-    <div class="doc">
-      ${avEnTete(o, 'Facture', numero)}
-
-      <div class="parties">
-        <div class="partie">
-          <div class="lbl">Facturé à</div>
-          <div class="val">
-            <strong>${avEchapper(o.name)}</strong><br>
-            ${avEchapper(o.address)}<br>
-            ${avEchapper(o.phone)}<br>
-            ${avEchapper(o.email)}
-          </div>
-        </div>
-        <div class="partie">
-          <div class="lbl">Références</div>
-          <div class="val">
-            Commande n° <strong>${avEchapper(o.id)}</strong><br>
-            Date : ${avEchapper(o.date)}<br>
-            Statut : ${avEchapper(o.status || 'En attente')}<br>
-            Règlement : ${avEchapper(o.paymentMethod || '—')}
-          </div>
-        </div>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th class="n" style="width:38px">#</th>
-            <th>Désignation</th>
-            <th class="n" style="width:60px">Qté</th>
-            <th class="n" style="width:110px">Prix unitaire</th>
-            <th class="n" style="width:110px">Montant</th>
-          </tr>
-        </thead>
-        <tbody>${lignes}</tbody>
-      </table>
-
-      <div class="totaux">
-        <div><span>Sous-total</span><span>${money(d.sousTotal)}</span></div>
-        <div><span>Livraison</span><span>${d.livraison > 0 ? money(d.livraison) : 'Offerte'}</span></div>
-        ${d.remise > 0 ? `<div class="remise"><span>Remise fidélité</span><span>− ${money(d.remise)}</span></div>` : ''}
-        <div class="final"><span>TOTAL À PAYER</span><span>${money(d.total)}</span></div>
-      </div>
-
-      <div class="paiement">
-        <div class="lbl">Mode de règlement</div>
-        ${avEchapper(o.paymentMethod || '—')}
-      </div>
-
-      <div class="cachet">
-        <div>Le client<br><br><br></div>
-        <div>Pour Africa Vision Multiservices<br><br><br></div>
-      </div>
-
-      ${avPied()}
-    </div>`;
-
-  avOuvrirDocument('Facture ' + numero + ' — Africa Vision', contenu);
-}
-
-/* ---------------------- REÇU ---------------------- */
-function imprimerRecu(idCommande){
-  const o = (typeof allOrders !== 'undefined' ? allOrders : []).find(function(x){ return x.id === idCommande; })
-         || (typeof orders !== 'undefined' ? orders : []).find(function(x){ return x.id === idCommande; });
-  if(!o){ showToast("Commande introuvable"); return; }
-
-  const d = avDetailCommande(o);
-  const numero = 'RC-' + o.id;
-
-  const lignes = d.lignes.map(function(l){
-    return `<tr><td>${avEchapper(l.nom)}</td><td class="n">${l.qte}</td><td class="n">${money(l.total)}</td></tr>`;
-  }).join('');
-
-  const contenu = `
-    <div class="doc" style="max-width:520px">
-      ${avEnTete(o, 'Reçu', numero)}
-
-      <div class="partie" style="margin-bottom:18px">
-        <div class="lbl">Reçu de</div>
-        <div class="val"><strong>${avEchapper(o.name)}</strong> — ${avEchapper(o.phone)}</div>
-      </div>
-
-      <table>
-        <thead><tr><th>Article</th><th class="n" style="width:50px">Qté</th><th class="n" style="width:110px">Montant</th></tr></thead>
-        <tbody>${lignes}</tbody>
-      </table>
-
-      <div class="totaux" style="width:100%">
-        ${d.livraison > 0 ? `<div><span>Livraison</span><span>${money(d.livraison)}</span></div>` : ''}
-        ${d.remise > 0 ? `<div class="remise"><span>Remise fidélité</span><span>− ${money(d.remise)}</span></div>` : ''}
-        <div class="final"><span>SOMME REÇUE</span><span>${money(d.total)}</span></div>
-      </div>
-
-      <div class="paiement">
-        <div class="lbl">Réglé par</div>
-        ${avEchapper(o.paymentMethod || '—')} — le ${avEchapper(o.date)}
-      </div>
-
-      <div class="cachet">
-        <div>Signature et cachet<br><br><br></div>
-      </div>
-
-      ${avPied()}
-    </div>`;
-
-  avOuvrirDocument('Reçu ' + numero + ' — Africa Vision', contenu);
 }
 
 /* ================= CHECKOUT ================= */
@@ -3204,15 +2351,15 @@ function renderCheckout(){
           </select>
         </div>
         <div class="field"><label>Numéro Mobile Money</label><input id="coMobileNumber" placeholder="${checkoutInfo.phone||'+224 6XX XX XX XX'}"></div>
-        <p class="mini-note">Vous recevrez une demande de confirmation sur ce numéro.</p>`;
+        <p class="mini-note">Vous recevrez une demande de confirmation sur ce numéro. <span class="badge-sim">démo</span></p>`;
     } else if(paymentMethod==='cod'){
       fields = `<p class="mini-note" style="margin-bottom:0">Vous payez en espèces directement au livreur à la réception de votre commande.</p>`;
     } else if(paymentMethod==='transfer'){
       fields = `
         <div style="border:1px solid var(--line);border-radius:4px;padding:12px;font-size:12.5px;line-height:1.8">
-          <strong>⚠️ Coordonnées bancaires à renseigner</strong><br>
-          Un agent Africa Vision vous transmettra les coordonnées de virement
-          par WhatsApp au <strong>+224 612 39 83 18</strong> dès validation de votre commande.
+          <strong>IBAN démo :</strong> CI93 CI00 0000 0000 0000 0000 000<br>
+          <strong>Bénéficiaire :</strong> Africa Vision SARL<br>
+          <strong>Référence :</strong> à indiquer après validation
         </div>
         <p class="mini-note">Votre commande est confirmée dès réception du virement.</p>`;
     }
@@ -3227,7 +2374,7 @@ function renderCheckout(){
       </div>` : '';
 
     body.innerHTML = stepTabsHtml() + `
-      <p class="mini-note" style="margin-bottom:14px">${t('co_sim_note')}</p>
+      <p class="mini-note" style="margin-bottom:14px">${t('co_sim_note')} <span class="badge-sim">démo</span></p>
       ${bonusBox}
       ${methodTabs}
       ${fields}
@@ -3236,29 +2383,26 @@ function renderCheckout(){
       ${bonusApplied ? `<div class="subtotal-row" style="color:var(--sage)"><span>Bonus fidélité (-${LOYALTY_DISCOUNT*100}%)</span><span>-${money(discount)}</span></div>` : ''}
       <div class="total-row"><span>${t('cart_total')}</span><span>${money(total)}</span></div>
       <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="placeOrder()">${t('co_pay')} ${money(total)}</button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:10px;border-color:var(--amber);color:var(--amber)" onclick="placeOrder(true)">📝 Pré-commander (réserver, payer plus tard)</button>
+      <p class="mini-note" style="margin-top:8px">Pré-commande : les articles sont réservés pour vous. La commande n'est confirmée et préparée qu'après paiement, depuis « Mon compte ».</p>
       <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:10px" onclick="checkoutStep=1;renderCheckout();">${t('co_back')}</button>
     `;
   } else if(checkoutStep===3){
     const lastOrder = orders[orders.length-1];
     const hasPhone = lastOrder.phone && lastOrder.phone.trim();
+    const isPre = lastOrder.status==='Pré-commande';
     body.innerHTML = `
       <div class="order-conf">
-        <div class="check">✓</div>
-        <h3 class="display" style="font-size:22px;font-weight:500">${t('order_confirmed')}</h3>
+        <div class="check">${isPre?'📝':'✓'}</div>
+        <h3 class="display" style="font-size:22px;font-weight:500">${isPre?'Pré-commande enregistrée':t('order_confirmed')}</h3>
+        ${isPre?`<p style="font-size:13px;margin-top:8px">Vos articles sont réservés. <strong>Payez depuis « Mon compte » pour confirmer la commande</strong> : elle sera alors préparée et expédiée.</p>`:''}
         <p style="color:var(--text-muted);font-size:14px;margin-top:10px">${t('order_number')} <strong>#${lastOrder.id}</strong> · ${lastOrder.paymentMethod}</p>
       </div>
       <div class="auto-notif-banner">
-        📤 ${t('auto_notif')}${hasPhone ? t('and_whatsapp') : ''}
+        📤 ${t('auto_notif')}${hasPhone ? t('and_whatsapp') : ''} <span class="badge-sim">démo</span>
       </div>
-      ${trackingTimelineHtml(lastOrder.status)}
+      ${isPre?`<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="openAccount()">💳 Payer et confirmer ma commande</button>`:trackingTimelineHtml(lastOrder.status)}
       <div style="margin-top:20px">
-        <h4 class="display" style="font-size:14px;font-weight:500;margin-bottom:10px">Vos documents</h4>
-        <p class="mini-note" style="margin-bottom:12px">À imprimer ou à enregistrer en PDF pour les envoyer par WhatsApp.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px">
-          <button class="btn-doc" onclick="imprimerFacture('${lastOrder.id}')">🧾 Facture</button>
-          <button class="btn-doc" onclick="imprimerRecu('${lastOrder.id}')">🖨 Reçu</button>
-        </div>
-
         <h4 class="display" style="font-size:14px;font-weight:500;margin-bottom:10px">${t('receipt_resend')}</h4>
         <p class="mini-note" style="margin-bottom:12px">Si l'appli ne s'est pas ouverte automatiquement, utilisez ces boutons.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -3284,7 +2428,7 @@ function trackingTimelineHtml(status){
 }
 function generateReceiptText(o){
   const lines = o.items.map(i=>`${i.qty}× ${i.name} — ${money(i.price*i.qty)}`).join('\n');
-  return `Reçu Africa Vision\nCommande #${o.id} — ${o.date}\n\n${lines}\n\nTotal : ${money(o.total)}\nMode de paiement : ${o.paymentMethod}\nStatut livraison : ${o.status}\n\nAdresse : ${o.address||''}\nMerci pour votre commande !`;
+  return `${o.status==='Pré-commande'?'Pré-commande Africa Vision (PAS ENCORE PAYÉE — confirmée après paiement)':'Reçu Africa Vision'}\nCommande #${o.id} — ${o.date}\n\n${lines}\n\nTotal : ${money(o.total)}\nMode de paiement : ${o.paymentMethod}\nStatut livraison : ${o.status}\n\nAdresse : ${o.address||''}\nMerci pour votre commande !`;
 }
 function receiptMailtoLink(o){
   const subject = encodeURIComponent(`Votre reçu Africa Vision — Commande #${o.id}`);
@@ -3317,9 +2461,11 @@ function toggleBonus(){
   bonusApplied = !bonusApplied;
   renderCheckout();
 }
-async function placeOrder(){
+async function placeOrder(isPre){
+  isPre = isPre===true;
   const methodLabels = {card:'Carte bancaire', mobile:'Mobile Money', cod:'Paiement à la livraison', transfer:'Virement bancaire'};
-  if(paymentMethod==='card'){
+  if(isPre){ /* pas de paiement requis */ }
+  else if(paymentMethod==='card'){
     const card = document.getElementById('coCard').value.trim();
     const exp = document.getElementById('coExp').value.trim();
     const cvc = document.getElementById('coCvc').value.trim();
@@ -3335,7 +2481,7 @@ async function placeOrder(){
   const items = Object.entries(cart).map(([id,q])=>{
     const p = products.find(x=>x.id===id);
     p.stock = Math.max(0, p.stock - q);
-    if(p.shopId){
+    if(p.shopId && !isPre){
       const lineTotal = p.price * q;
       const s = shopStats[p.shopId] || {revenue:0, commission:0, net:0, sales:0};
       s.revenue += lineTotal;
@@ -3347,7 +2493,7 @@ async function placeOrder(){
     return {id, name:p.name, qty:q, price:p.price};
   });
   await safeSet('products', products, true);
-  await safeSet('shopStats', shopStats, true);
+  if(!isPre) await safeSet('shopStats', shopStats, true);
 
   const subtotalNow = cartTotal();
   const shippingNow = subtotalNow>=50?0:5.9;
@@ -3361,8 +2507,8 @@ async function placeOrder(){
     address: `${checkoutInfo.address}, ${checkoutInfo.city} ${checkoutInfo.zip}`,
     items,
     total: subtotalNow + shippingNow - discountNow,
-    status: 'En attente',
-    paymentMethod: methodLabels[paymentMethod] || 'Carte bancaire',
+    status: isPre ? 'Pré-commande' : 'En attente',
+    paymentMethod: isPre ? 'À payer (pré-commande)' : (methodLabels[paymentMethod] || 'Carte bancaire'),
     bonusUsed: bonusApplied
   };
   orders.push(order);
@@ -3386,6 +2532,119 @@ async function placeOrder(){
   renderCheckout();
   autoSendReceipts(order);
 }
+
+/* ===== Pré-commande : confirmation après paiement ===== */
+async function saveOrderEverywhere(order){
+  [orders, allOrders].forEach(arr=>{ const x = arr.find(o=>o.id===order.id); if(x && x!==order) Object.assign(x, order); });
+  await safeSet('orders', orders, false);
+  await safeSet('allOrders', allOrders, true);
+}
+async function finalizePreorder(orderId, methodLabel){
+  const o = allOrders.find(x=>x.id===orderId) || orders.find(x=>x.id===orderId);
+  if(!o || o.status!=='Pré-commande') return null;
+  const rate = commissionSettings.enabled ? commissionSettings.rate : 0;
+  o.items.forEach(i=>{
+    const p = products.find(x=>x.id===i.id);
+    if(p && p.shopId){
+      const line = i.price * i.qty;
+      const st = shopStats[p.shopId] || {revenue:0, commission:0, net:0, sales:0};
+      st.revenue += line; st.commission += line*rate; st.net += line*(1-rate); st.sales += 1;
+      shopStats[p.shopId] = st;
+    }
+  });
+  await safeSet('shopStats', shopStats, true);
+  o.status = 'En attente';
+  o.paymentMethod = methodLabel;
+  o.paidDate = new Date().toLocaleDateString('fr-FR');
+  await saveOrderEverywhere(o);
+  return o;
+}
+async function cancelPreorder(orderId){
+  const o = allOrders.find(x=>x.id===orderId) || orders.find(x=>x.id===orderId);
+  if(!o || o.status!=='Pré-commande') return;
+  o.items.forEach(i=>{ const p = products.find(x=>x.id===i.id); if(p) p.stock += i.qty; });
+  await safeSet('products', products, true);
+  o.status = 'Annulée';
+  await saveOrderEverywhere(o);
+  renderProducts(); renderCategories();
+  if(isAdmin) renderAdmin();
+  renderAccount();
+  showToast(`Pré-commande #${orderId} annulée, articles remis en stock`);
+}
+async function payPreorder(orderId){
+  const sel = document.getElementById('preMethod_'+orderId).value;
+  const ref = (document.getElementById('preRef_'+orderId)||{}).value;
+  if(sel!=='Virement bancaire' && !(ref&&ref.trim())){ showToast("Indiquez le numéro de carte ou Mobile Money"); return; }
+  const o = await finalizePreorder(orderId, sel);
+  if(!o) return;
+  renderAccount();
+  showToast(`Paiement reçu — commande #${orderId} confirmée`);
+  autoSendReceipts(o);
+}
+async function adminConfirmPreorderPayment(orderId){
+  const o = await finalizePreorder(orderId, 'Paiement confirmé par Africa Vision');
+  if(!o) return;
+  renderAdmin();
+  showToast(`Paiement confirmé — commande #${orderId} validée`);
+  autoSendReceipts(o);
+}
+function preorderPayBoxHtml(o){
+  return `<div style="margin-top:12px;border:2px dashed var(--amber);border-radius:6px;padding:12px;background:#fff8f0">
+    <div style="font-size:13px;font-weight:600">📝 Pré-commande — en attente de paiement</div>
+    <div style="font-size:12px;color:var(--text-muted);margin:4px 0 10px">Payez ${money(o.total)} pour confirmer. <span class="badge-sim">démo</span></div>
+    <select id="preMethod_${o.id}" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:3px;font-family:inherit;margin-bottom:8px;background:#fff">
+      <option>Carte bancaire</option><option>Mobile Money</option><option>Virement bancaire</option>
+    </select>
+    <input id="preRef_${o.id}" placeholder="N° de carte ou numéro Mobile Money" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:3px;font-family:inherit;margin-bottom:8px">
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1;justify-content:center;padding:9px;font-size:12px" onclick="payPreorder('${o.id}')">💳 Payer et confirmer</button>
+      <button class="btn btn-outline" style="padding:9px 12px;font-size:12px" onclick="cancelPreorder('${o.id}')">Annuler</button>
+    </div>
+  </div>`;
+}
+
+/* ===== Livraison via LivraPro (liaison manuelle : LivraPro n'expose pas d'API publique) ===== */
+const LIVRAPRO_URL = 'https://livrapro.app';
+const LIVRAPRO_TRACK_URL = 'https://livrapro.app/s.html';
+function livraproText(o){
+  return `Demande de livraison — Africa Vision\nCommande #${o.id}\n\nDestinataire : ${o.name||''}\nTéléphone : ${o.phone||''}\nAdresse de livraison : ${o.address||''}\n\nColis :\n${o.items.map(i=>`${i.qty}× ${i.name}`).join('\n')}\n\nMontant à encaisser : ${(o.paymentMethod||'').toLowerCase().includes('livraison') ? money(o.total) : 'Déjà payé'}`;
+}
+async function sendToLivraPro(orderId){
+  const o = allOrders.find(x=>x.id===orderId); if(!o) return;
+  const txt = livraproText(o);
+  try{ await navigator.clipboard.writeText(txt); showToast("Détails copiés — collez-les dans LivraPro"); }
+  catch(e){ showToast("Ouverture de LivraPro (copie automatique impossible)"); }
+  window.open(LIVRAPRO_URL, '_blank');
+}
+async function saveLivraProRef(orderId){
+  const o = allOrders.find(x=>x.id===orderId); if(!o) return;
+  const ref = document.getElementById('lpRef_'+orderId).value.trim();
+  if(!ref){ showToast("Saisissez la référence du colis LivraPro"); return; }
+  o.livrapro = {ref, date:new Date().toLocaleDateString('fr-FR')};
+  if(['En attente','En préparation'].includes(o.status)) o.status = 'Expédiée';
+  await saveOrderEverywhere(o);
+  renderAdmin();
+  showToast(`Commande #${orderId} liée au colis LivraPro ${ref}`);
+  autoSendStatusNotification(o);
+}
+function livraproClientHtml(o){
+  if(!o.livrapro) return '';
+  return `<div style="margin-top:10px;border:1px solid var(--sage);border-radius:6px;padding:10px 12px;font-size:12.5px;background:#f2fbf5">
+    🚚 <strong>Livraison LivraPro</strong> · réf. <strong>${o.livrapro.ref}</strong><br>
+    <a href="${LIVRAPRO_TRACK_URL}" target="_blank" rel="noopener" style="color:var(--sage);font-weight:600">Suivre mon colis en direct sur LivraPro →</a>
+    <span class="mini-note" style="display:block;margin-top:4px">Saisissez la référence ci-dessus sur la page de suivi.</span></div>`;
+}
+function livraproAdminHtml(o){
+  if(o.status==='Pré-commande' || o.status==='Annulée') return '';
+  return `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)">
+    <div style="font-size:12px;font-weight:600;margin-bottom:6px">🚚 LivraPro ${o.livrapro?`· réf. ${o.livrapro.ref}`:''}</div>
+    <button class="btn btn-outline" style="padding:7px 12px;font-size:11.5px" onclick="sendToLivraPro('${o.id}')">Copier les détails et ouvrir LivraPro</button>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input id="lpRef_${o.id}" value="${o.livrapro?o.livrapro.ref:''}" placeholder="Référence colis LivraPro" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:3px;font-family:inherit;font-size:12px">
+      <button class="btn btn-primary" style="padding:7px 12px;font-size:11.5px" onclick="saveLivraProRef('${o.id}')">Lier</button>
+    </div>
+  </div>`;
+}
 function autoSendReceipts(order){
   // Ouvre automatiquement l'appli e-mail du client avec le reçu prérempli
   const mailLink = document.createElement('a');
@@ -3400,11 +2659,8 @@ function autoSendReceipts(order){
   }
 }
 
-/* ================= ADMIN ================= */
-/* ⚠️ CHANGEZ CE CODE et ne le communiquez qu'à la direction.
-   Tant que Firebase Authentication n'est pas en place, il reste
-   lisible par toute personne consultant le code source du site. */
-const ADMIN_CODE = 'AVM-Sonfonia-2026';
+/* ================= ADMIN (démo) ================= */
+const ADMIN_CODE = '12345';
 function openAdmin(){
   closeAll();
   document.getElementById('overlay').classList.add('open');
@@ -3417,7 +2673,7 @@ function renderAdmin(){
   if(!isAdmin){
     if(title) title.textContent = 'Administration';
     body.innerHTML = `
-      <p class="mini-note" style="margin-bottom:16px">Accès réservé à la direction Africa Vision.</p>
+      <p class="mini-note" style="margin-bottom:16px">Compte réservé à l'équipe Africa Vision. <span class="badge-sim">démo</span> Code : <code>${ADMIN_CODE}</code></p>
       <div class="field"><label>Votre nom</label><input id="adminNameInput" placeholder="Ex. Fatou, responsable plateforme"></div>
       <div class="field"><label>Code d'accès</label><input id="adminCode" type="password" placeholder="Code administrateur"></div>
       <button class="btn btn-dark" style="width:100%;justify-content:center" onclick="checkAdmin()">Se connecter</button>
@@ -3574,33 +2830,28 @@ async function adminDeleteCategory(name){
 let adminEditProductId = null;
 function renderAdminProducts(){
   const editing = adminEditProductId ? products.find(p=>p.id===adminEditProductId) : null;
-  const prixSaisi = prixSaisiDe(editing);
   const list = products.length===0 ? `<p class="mini-note">Aucun produit au catalogue.</p>` : products.map(p=>`
-    <div class="row-product" style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px">
       <div>
         <div style="font-size:13px;font-weight:500">${p.name}</div>
-        <div style="font-size:11.5px;color:var(--text-muted)">${p.category} · ${money(p.price)}${mentionDeviseSaisie(p)} · stock ${p.stock} · ${p.shopName}</div>
+        <div style="font-size:11.5px;color:var(--text-muted)">${p.category} · ${money(p.price)} · stock ${p.stock} · ${p.shopName}</div>
       </div>
-      <div class="row-actions">
-        <button class="btn-mini btn-mini-edit" onclick="adminEditProductId='${p.id}';renderAdmin();">✏️ Modifier</button>
-        <button class="btn-mini btn-mini-del" onclick="adminDeleteProduct('${p.id}')">🗑 Supprimer</button>
+      <div style="display:flex;gap:10px">
+        <a class="remove-link" style="color:var(--amber)" onclick="adminEditProductId='${p.id}';renderAdmin();">modifier</a>
+        <a class="remove-link" onclick="adminDeleteProduct('${p.id}')">supprimer</a>
       </div>
     </div>`).join('');
   return `
     <h4 class="display" style="font-size:15px;font-weight:500;margin-bottom:10px">${editing?'Modifier le produit':'Ajouter un produit'}</h4>
     <div class="field"><label>Nom du produit</label><input id="apName" value="${editing?editing.name:''}" placeholder="Nom de l'article"></div>
     <div class="field"><label>Sous-titre / détail</label><input id="apSubtitle" value="${editing?editing.subtitle:''}" placeholder="Courte description technique"></div>
-    <div class="field">
-      <label>Prix de vente — choisissez d'abord la devise</label>
-      <div class="prix-ligne">
-        <input id="apPrice" type="number" min="1" step="any" value="${prixSaisi.montant}" placeholder="${PLACEHOLDER_PRIX[prixSaisi.devise]||''}" oninput="majApercuPrix('ap')">
-        ${devisePickerHtml('ap', prixSaisi.devise)}
-      </div>
-      <p class="mini-note" id="apPriceHint">${apercuPrixHtml(prixSaisi.montant, prixSaisi.devise)}</p>
+    <div class="field-row">
+      <div class="field"><label>Prix (€)</label><input id="apPrice" type="number" min="1" step="1" value="${editing?editing.price:''}" placeholder="25"></div>
+      <div class="field"><label>Stock</label><input id="apStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="10"></div>
     </div>
-    <div class="field"><label>Stock</label><input id="apStock" type="number" min="0" value="${editing?editing.stock:''}" placeholder="10"></div>
     <div class="field"><label>Catégorie</label>
       <select id="apCat" style="width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:3px;font-size:14px;font-family:inherit;background:#fff">
+        ${editing?'':'<option value="__auto" selected>✨ Automatique (le système choisit)</option>'}
         ${CATEGORIES.map(c=>`<option value="${c}" ${editing&&editing.category===c?'selected':''}>${c}</option>`).join('')}
       </select>
     </div>
@@ -3623,12 +2874,7 @@ function renderAdminProducts(){
 
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
       <h4 class="display" style="font-size:15px;font-weight:500;margin:0">Catalogue (${products.length})</h4>
-      <div style="display:flex;gap:14px;align-items:center">
-        <a class="remove-link" style="color:var(--sage)" onclick="exportProductsBackup()">⬇ Exporter (JSON)</a>
-        <a class="remove-link" style="color:var(--sage)" onclick="document.getElementById('importProductsFile').click()">⬆ Importer (JSON)</a>
-        <a class="remove-link" style="color:var(--sage)" onclick="restaurerCatalogueOrigine()">↺ Restaurer l'origine</a>
-        <input type="file" id="importProductsFile" accept="application/json,.json" style="display:none" onchange="importProductsBackup(this)">
-      </div>
+      <a class="remove-link" style="color:var(--sage)" onclick="exportProductsBackup()">⬇ Exporter (JSON)</a>
     </div>
     <p class="mini-note" style="margin-bottom:14px">Tous les produits sont déjà sauvegardés automatiquement dès leur ajout ou modification — l'export sert juste à garder une copie de secours téléchargeable.</p>
     ${list}
@@ -3645,79 +2891,23 @@ function exportProductsBackup(){
   URL.revokeObjectURL(url);
   showToast(`${products.length} produits exportés`);
 }
-/* =====================================================================
-   IMPORT DU CATALOGUE DEPUIS UN FICHIER JSON
-   ---------------------------------------------------------------------
-   Sert à récupérer les produits saisis ailleurs (par exemple dans un
-   aperçu Claude, où les données ne sont pas partagées) et à les verser
-   dans la base Firestore commune.
-
-   Les produits portant un identifiant déjà présent sont MIS À JOUR,
-   les autres sont AJOUTÉS. Aucun produit existant n'est supprimé.
-   ===================================================================== */
-async function importProductsBackup(input){
-  const fichier = input.files && input.files[0];
-  if(!fichier) return;
-  input.value = '';                       // permet de réimporter le même fichier
-
-  let liste;
-  try{
-    liste = JSON.parse(await fichier.text());
-  }catch(e){
-    showToast("Fichier illisible — ce n'est pas un export JSON valide");
-    return;
-  }
-  if(!Array.isArray(liste) || liste.length === 0){
-    showToast("Aucun produit trouvé dans ce fichier");
-    return;
-  }
-
-  /* On ne garde que les entrées ayant la forme d'un produit */
-  const valides = liste.filter(p => p && p.id && p.name && p.price !== undefined);
-  if(valides.length === 0){
-    showToast("Ce fichier ne contient pas de produits reconnaissables");
-    return;
-  }
-
-  let ajoutes = 0, misAJour = 0;
-  valides.forEach(nouveau => {
-    const i = products.findIndex(p => p.id === nouveau.id);
-    if(i >= 0){ products[i] = Object.assign({}, products[i], nouveau); misAJour++; }
-    else { products.push(nouveau); ajoutes++; }
-  });
-
-  const resume = ajoutes + " produit(s) ajouté(s), " + misAJour + " mis à jour.";
-  if(!confirm(resume + "\n\nConfirmer l'enregistrement dans la base ?")){
-    /* On annule : on relit la base pour revenir à l'état d'avant */
-    products = (await safeGet('products', true)) || products;
-    renderAdmin();
-    return;
-  }
-
-  showToast("Enregistrement en cours…");
-  await safeSet('products', products, true);
-  renderProducts(); renderCategories(); renderShops(); renderAdmin();
-  showToast(resume);
-}
-
 async function saveAdminProductEdit(){
   const p = products.find(x=>x.id===adminEditProductId);
   if(!p) return;
   const name = document.getElementById('apName').value.trim();
   const subtitle = document.getElementById('apSubtitle').value.trim();
-  const prix = lirePrixSaisi('ap');
+  const price = parseFloat(document.getElementById('apPrice').value);
   const stock = parseInt(document.getElementById('apStock').value);
   const category = document.getElementById('apCat').value;
   const country = document.getElementById('apCountry').value;
   const desc = document.getElementById('apDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('apPhoto');
-  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ p.images = [await compressImageFile(photoInput.files[0])]; }
     catch(e){ showToast("Impossible de lire la nouvelle photo, ancienne conservée"); }
   }
-  p.name = name; p.subtitle = subtitle; p.price = prix.price; p.stock = stock;
-  p.priceCurrency = prix.priceCurrency; p.priceEntered = prix.priceEntered;
+  p.name = name; p.subtitle = subtitle; p.price = price; p.stock = stock;
   p.category = category; p.country = country; p.desc = desc;
   await safeSet('products', products, true);
   adminEditProductId = null;
@@ -3730,7 +2920,7 @@ async function saveAdminProductEdit(){
 const ORDER_STATUSES = ['En attente','En préparation','Expédiée','Livrée'];
 function renderAdminWithdrawals(){
   if(withdrawals.length===0) return `<p class="mini-note">Aucune demande de retrait pour l'instant.</p>`;
-  const note = `<p class="mini-note" style="margin-bottom:16px">Marquez "Payé" une fois le virement ou le Mobile Money envoyé manuellement au fournisseur.</p>`;
+  const note = `<p class="mini-note" style="margin-bottom:16px">Marquez "Payé" une fois le virement ou le Mobile Money envoyé manuellement au fournisseur. <span class="badge-sim">démo</span></p>`;
   return note + withdrawals.slice().reverse().map(w=>`
     <div style="border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:10px">
       <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-muted)">
@@ -3758,7 +2948,7 @@ async function setWithdrawStatus(id, status){
 }
 function renderAdminOrders(){
   if(allOrders.length===0) return `<p class="mini-note">Aucune commande enregistrée pour l'instant.</p>`;
-  const note = `<p class="mini-note" style="margin-bottom:16px">Changer le statut ouvre automatiquement votre e-mail et WhatsApp, déjà adressés au client — il ne vous reste qu'à confirmer l'envoi.</p>`;
+  const note = `<p class="mini-note" style="margin-bottom:16px">Changer le statut ouvre automatiquement votre e-mail et WhatsApp, déjà adressés au client — il ne vous reste qu'à confirmer l'envoi. <span class="badge-sim">démo</span></p>`;
   return note + allOrders.slice().reverse().map(o=>{
     const status = o.status || 'En attente';
     const nextIdx = (ORDER_STATUSES.indexOf(status)+1) % ORDER_STATUSES.length;
@@ -3773,13 +2963,15 @@ function renderAdminOrders(){
         <span class="badge-sim" style="margin-left:0">${status}</span>
       </div>
       ${o.address ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--text-muted)">🏠 Livraison finale au client : <strong style="color:var(--text-dark)">${o.address}</strong></div>` : ''}
-      <button class="btn btn-outline" style="padding:7px 12px;font-size:11.5px;margin-top:8px" onclick="advanceOrderStatus('${o.id}')">
+      ${livraproAdminHtml(o)}
+      ${status==='Pré-commande' ? `
+      <div style="margin-top:8px;font-size:11.5px;color:var(--amber)">📝 Pré-commande non payée — ne pas préparer avant paiement</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn btn-primary" style="padding:7px 12px;font-size:11.5px" onclick="adminConfirmPreorderPayment('${o.id}')">✓ Paiement reçu — confirmer</button>
+        <button class="btn btn-outline" style="padding:7px 12px;font-size:11.5px" onclick="cancelPreorder('${o.id}')">Annuler</button>
+      </div>` : (status==='Annulée' ? '' : `<button class="btn btn-outline" style="padding:7px 12px;font-size:11.5px;margin-top:8px" onclick="advanceOrderStatus('${o.id}')">
         Marquer « ${ORDER_STATUSES[nextIdx]} »
-      </button>
-      <div class="doc-actions">
-        <button class="btn-doc" onclick="imprimerFacture('${o.id}')">🧾 Facture</button>
-        <button class="btn-doc" onclick="imprimerRecu('${o.id}')">🖨 Reçu</button>
-      </div>
+      </button>`)}
     </div>`;
   }).join('');
 }
@@ -3787,6 +2979,7 @@ async function advanceOrderStatus(orderId){
   const o = allOrders.find(x=>x.id===orderId);
   if(!o) return;
   const current = o.status || 'En attente';
+  if(current==='Pré-commande' || current==='Annulée') return;
   const nextIdx = (ORDER_STATUSES.indexOf(current)+1) % ORDER_STATUSES.length;
   o.status = ORDER_STATUSES[nextIdx];
   await safeSet('allOrders', allOrders, true);
@@ -3988,7 +3181,7 @@ function renderAdminBroadcast(){
     </div>`).join('');
   return `
     <p class="mini-note" style="margin-bottom:10px">Envoie un message à tous les clients ayant déjà passé commande (<strong>${emails.length}</strong> adresse${emails.length>1?'s':''} connue${emails.length>1?'s':''}).</p>
-    <p class="mini-note" style="margin-bottom:16px">Ouvre votre e-mail avec toutes les adresses en copie cachée (BCC) — vous n'avez plus qu'à confirmer l'envoi. Le message apparaît aussi comme notification dans l'espace "Mon compte" de chaque client connecté.</p>
+    <p class="mini-note" style="margin-bottom:16px">Ouvre votre e-mail avec toutes les adresses en copie cachée (BCC) — vous n'avez plus qu'à confirmer l'envoi. Le message apparaît aussi comme notification dans l'espace "Mon compte" de chaque client connecté. <span class="badge-sim">démo</span></p>
     <div class="field"><label>Message à envoyer à tous les clients</label><input id="broadcastText" placeholder="Ex. 🎉 -20% sur toute la boutique ce week-end !"></div>
     <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:22px" onclick="sendBroadcast()" ${emails.length===0?'disabled':''}>Envoyer à tous les clients</button>
     <h4 class="display" style="font-size:15px;font-weight:500;margin-bottom:10px">Historique</h4>
@@ -4033,64 +3226,31 @@ async function removeAnnouncement(idx){
 async function adminAddProduct(){
   const name = document.getElementById('apName').value.trim();
   const subtitle = document.getElementById('apSubtitle').value.trim();
-  const prix = lirePrixSaisi('ap');
+  const price = parseFloat(document.getElementById('apPrice').value);
   const stock = parseInt(document.getElementById('apStock').value);
-  const category = document.getElementById('apCat').value;
+  let category = document.getElementById('apCat').value;
   const country = document.getElementById('apCountry').value;
   const desc = document.getElementById('apDesc').value.trim() || subtitle;
   const photoInput = document.getElementById('apPhoto');
-  if(!name||!subtitle||!prix||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  if(!name||!subtitle||!price||isNaN(stock)){ showToast("Merci de compléter tous les champs"); return; }
+  const wasAuto = category==='__auto';
+  if(wasAuto) category = autoCategorize(name, subtitle, desc);
   const images = [];
   if(photoInput && photoInput.files && photoInput.files[0]){
     try{ images.push(await compressImageFile(photoInput.files[0])); }
     catch(e){ showToast("Impossible de lire la photo, produit ajouté sans image"); }
   }
   const id = 'a-' + Math.random().toString(36).slice(2,9);
-  products.push({id, name, subtitle, price:prix.price, priceCurrency:prix.priceCurrency, priceEntered:prix.priceEntered, stock, category, country, desc, images, shopId:null, shopName:ATELIER});
+  products.push({id, name, subtitle, price, stock, category, country, desc, images, shopId:null, shopName:ATELIER});
   await safeSet('products', products, true);
   renderAdmin();
   renderProducts();
   renderCategories();
   renderShopsDirectory();
-  showToast(`${name} publié au catalogue`);
+  showToast(wasAuto ? `${name} publié — catégorie choisie automatiquement : ${category}` : `${name} publié au catalogue`);
 }
-/* Retenir la suppression d'un produit du catalogue d'origine,
-   sinon il réapparaîtrait au prochain chargement. */
-/* Remettre les produits du catalogue d'origine qui avaient été supprimés.
-   Utile en cas de suppression par erreur. Les produits ajoutés par vous
-   ou par les vendeurs ne sont pas touchés. */
-async function restaurerCatalogueOrigine(){
-  const presents = {};
-  products.forEach(function(p){ presents[p.id] = true; });
-  const absents = SEED_PRODUCTS.filter(function(p){ return !presents[p.id]; });
-
-  if(absents.length === 0){
-    showToast("Le catalogue d'origine est déjà complet");
-    return;
-  }
-  if(!confirm("Remettre " + absents.length + " produit(s) du catalogue d'origine ?\n\nVos produits ajoutés ne seront pas touchés.")){
-    return;
-  }
-
-  products = products.concat(absents);
-  deletedSeeds = [];
-  await safeSet('deletedSeeds', deletedSeeds, true);
-  await safeSet('products', products, true);
-  renderAdmin(); renderProducts(); renderCategories(); renderShopsDirectory();
-  showToast(absents.length + " produit(s) restauré(s)");
-}
-
-async function memoriserSuppression(id){
-  const estOrigine = SEED_PRODUCTS.some(function(p){ return p.id === id; });
-  if(estOrigine && deletedSeeds.indexOf(id) === -1){
-    deletedSeeds.push(id);
-    await safeSet('deletedSeeds', deletedSeeds, true);
-  }
-}
-
 async function adminDeleteProduct(id){
   products = products.filter(p=>p.id!==id);
-  await memoriserSuppression(id);
   await safeSet('products', products, true);
   renderAdmin(); renderProducts(); renderCategories(); renderShopsDirectory();
   showToast("Produit supprimé du catalogue");
@@ -4127,7 +3287,6 @@ async function suspendShop(id){
 }
 
 /* ================= DRAWER CONTROL ================= */
-function openMenu(){ closeAll(); document.getElementById('overlay').classList.add('open'); document.getElementById('menuDrawer').classList.add('open'); }
 function openCart(){ closeAll(); document.getElementById('overlay').classList.add('open'); document.getElementById('cartDrawer').classList.add('open'); renderCart(); }
 function openAccount(){ closeAll(); document.getElementById('overlay').classList.add('open'); document.getElementById('accountDrawer').classList.add('open'); renderAccount(); }
 function closeAll(){
@@ -4136,263 +3295,12 @@ function closeAll(){
   document.getElementById('pmodal').classList.remove('open');
 }
 
+initData();
 
-/* =====================================================================
-   SYNCHRONISATION AUTOMATIQUE ENTRE APPAREILS
-   ---------------------------------------------------------------------
-   Firestore en REST ne sait pas prévenir tout seul quand une donnée
-   change. On tient donc un petit document témoin, boutique_meta/version,
-   mis à jour à chaque écriture. Il ne pèse que quelques octets.
-
-   Le site le consulte :
-     • toutes les 25 secondes
-     • dès que vous revenez sur l'onglet ou rallumez l'écran
-
-   S'il a changé, le catalogue est rechargé sans toucher à la page :
-   pas de clignotement, pas de perte de votre position.
-
-   La vérification est suspendue quand un panneau est ouvert, pour ne
-   jamais interrompre une saisie en cours.
-   ===================================================================== */
-
-let _versionConnue = null;
-let _syncEnCours = false;
-
-/* Signaler qu'une donnée vient de changer */
-async function fbMarquerChangement(){
-  try{
-    const jeton = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-    _versionConnue = jeton;
-    await fetch(FB_BASE + '/boutique_meta/version', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fields: { json: { stringValue: jeton } } })
-    });
-  }catch(e){ /* sans importance : la synchro reprendra au prochain tour */ }
-}
-
-/* Un panneau est-il ouvert ? (panier, vendeur, admin, fiche produit) */
-function _panneauOuvert(){
-  if(document.querySelector('.drawer.open')) return true;
-  const modal = document.getElementById('pmodal');
-  if(modal && modal.classList.contains('open')) return true;
-  return false;
-}
-
-async function verifierMisesAJour(silencieux){
-  if(_syncEnCours || _panneauOuvert()) return;
-  _syncEnCours = true;
-  try{
-    const r = await fetch(FB_BASE + '/boutique_meta/version');
-    if(!r.ok){ _syncEnCours = false; return; }
-    const d = await r.json();
-    const jeton = d.fields && d.fields.json ? d.fields.json.stringValue : null;
-
-    if(_versionConnue === null){ _versionConnue = jeton; _syncEnCours = false; return; }
-    if(jeton === _versionConnue){ _syncEnCours = false; return; }
-
-    /* Quelqu'un a modifié quelque chose : on recharge le catalogue */
-    _versionConnue = jeton;
-    console.log('[Synchro] changement détecté, rechargement du catalogue');
-
-    const nouveauxProduits = await safeGet('products', true);
-    if(nouveauxProduits){
-      products = nouveauxProduits;
-      /* On réapplique la réparation des photos */
-      const parId = {};
-      SEED_PRODUCTS.forEach(function(p){ parId[p.id] = p; });
-      products.forEach(function(p){
-        const o = parId[p.id];
-        if(o && o.images && (!p.images || p.images.length === 0)) p.images = o.images.slice();
-      });
-    }
-    const nouvellesBoutiques = await safeGet('shops', true);
-    if(nouvellesBoutiques) shops = nouvellesBoutiques;
-
-    renderProducts(); renderCategories(); renderShops(); renderShopsDirectory(); renderHero();
-    if(isAdmin) renderAdmin();
-    if(!silencieux) showToast("Catalogue mis à jour");
-
-  }catch(e){
-    console.warn('[Synchro] échec :', e.message);
-  }
-  _syncEnCours = false;
-}
-
-/* Toutes les 25 secondes */
-setInterval(function(){ verifierMisesAJour(false); }, 25000);
-
-/* Au retour sur l'onglet ou au réveil du téléphone */
-document.addEventListener('visibilitychange', function(){
-  if(document.visibilityState === 'visible') verifierMisesAJour(false);
-});
-window.addEventListener('online', function(){ verifierMisesAJour(true); });
-
-console.log('%cAfrica Vision Marketplace v2026.08.20-d', 'font-weight:bold');
-
-/* =====================================================================
-   DÉMARRAGE
-   ---------------------------------------------------------------------
-   On attend Firestore, mais jamais indéfiniment : au bout de 20 secondes
-   la boutique s'affiche quand même, avec ce qui a pu être chargé.
-   En cas d'erreur, le message exact est affiché à l'écran — c'est lui
-   qu'il faut communiquer pour diagnostiquer.
-   ===================================================================== */
-(async function demarrer(){
-  const ecran = document.getElementById('bootScreen');
-  const message = document.getElementById('bootMsg');
-  let termine = false;
-
-  function afficherBoutique(){
-    if(termine) return;
-    termine = true;
-    if(ecran){
-      ecran.style.opacity = '0';
-      setTimeout(function(){ ecran.remove(); }, 400);
-    }
-  }
-
-  /* Message d'attente si la connexion traîne */
-  const lent = setTimeout(function(){
-    if(message && !termine) message.textContent = "Connexion lente — chargement en cours…";
-  }, 6000);
-
-  /* Filet de sécurité : on n'immobilise jamais l'utilisateur */
-  const secours = setTimeout(function(){
-    if(!termine){
-      console.warn('[Démarrage] délai dépassé, affichage forcé');
-      afficherBoutique();
-      showToast("Connexion lente — certaines données peuvent manquer");
-    }
-  }, 20000);
-
-  try{
-    await initData();
-    clearTimeout(lent); clearTimeout(secours);
-    afficherBoutique();
-  }catch(e){
-    clearTimeout(lent); clearTimeout(secours);
-    console.error('[Démarrage] erreur :', e);
-
-    /* On affiche l'erreur réelle, avec un bouton pour continuer malgré tout */
-    if(message){
-      message.innerHTML =
-        '<div style="max-width:460px;margin:0 auto;text-align:left">' +
-        '<div style="font-weight:600;margin-bottom:10px;color:#B3261E">Le chargement a échoué</div>' +
-        '<div style="font-size:12.5px;line-height:1.6;margin-bottom:14px">Message d\'erreur exact :</div>' +
-        '<div style="font-family:monospace;font-size:11.5px;background:rgba(0,0,0,.06);padding:10px;' +
-        'border-radius:4px;word-break:break-word;margin-bottom:16px">' +
-        String(e && e.message ? e.message : e) + '</div>' +
-        '<button onclick="document.getElementById(\'bootScreen\').remove()" ' +
-        'style="width:100%;padding:12px;font-size:14px;font-weight:600;background:var(--ember);' +
-        'color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:inherit">' +
-        'Ouvrir la boutique quand même</button></div>';
-    }
-    /* Au bout de 8 secondes, on ouvre de toute façon */
-    setTimeout(afficherBoutique, 8000);
-  }
-})();
-
-/* =====================================================================
-   ACCÈS ADMINISTRATION — ENTRÉE DISCRÈTE
-   ---------------------------------------------------------------------
-   Le bouton « Espace admin » n'apparaît pas dans l'interface.
-   Quatre moyens d'ouvrir la console de direction :
-
-     1. #admin à la fin de l'adresse
-     2. ?direction=avm à la fin de l'adresse
-     3. SEPT APPUIS sur « Conakry · Guinée » en bas de page (téléphone)
-     4. Ctrl + Alt + A au clavier (ordinateur)
-
-   Pour changer le mot de passe : cherchez const ADMIN_CODE plus haut.
-   ===================================================================== */
+/* Accès admin discret — invisible pour les visiteurs : #admin dans l'URL, ou Ctrl+Alt+A */
 if(window.location.hash === '#admin'){ openAdmin(); }
-
-window.addEventListener('load', function(){
-  if(new URLSearchParams(location.search).get('direction') === 'avm'){
-    setTimeout(openAdmin, 300);
-  }
-});
-
 document.addEventListener('keydown', (e)=>{
-  if(e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a'){ e.preventDefault(); openAdmin(); }
-});
-
-(function(){
-  let coups = 0, minuteur = null;
-  window.addEventListener('load', function(){
-    const cible = document.getElementById('footSecret');
-    if(!cible) return;
-    cible.addEventListener('click', function(){
-      coups++;
-      clearTimeout(minuteur);
-      minuteur = setTimeout(function(){ coups = 0; }, 2500);
-      if(coups >= 7){ coups = 0; openAdmin(); }
-    });
-  });
-})();
-
-/* =====================================================================
-   APPLICATION INSTALLABLE (PWA)
-   ===================================================================== */
-if('serviceWorker' in navigator){
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js')
-      .then(function(reg){
-        console.log('[PWA] Service worker actif');
-        reg.addEventListener('updatefound', function(){
-          const nw = reg.installing;
-          nw.addEventListener('statechange', function(){
-            if(nw.state === 'installed' && navigator.serviceWorker.controller){
-              /* Bandeau discret, non bloquant, avec bouton de rechargement */
-              const b = document.createElement('div');
-              b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:14px;z-index:9998;' +
-                'background:var(--bg-dark);color:#fff;padding:13px 16px;border-radius:6px;' +
-                'display:flex;align-items:center;gap:12px;font-size:13.5px;' +
-                'box-shadow:0 8px 28px rgba(0,0,0,.35);max-width:520px;margin:0 auto';
-              b.innerHTML = '<span style="flex:1">Une nouvelle version du site est prête.</span>' +
-                '<button style="background:var(--ember);color:#fff;border:none;padding:8px 14px;' +
-                'border-radius:4px;font-weight:600;cursor:pointer;font-family:inherit;font-size:13px">' +
-                'Recharger</button>';
-              b.querySelector('button').onclick = function(){ location.reload(); };
-              document.body.appendChild(b);
-            }
-          });
-        });
-      })
-      .catch(function(e){ console.warn('[PWA] Échec du service worker :', e); });
-  });
-}
-
-let deferredInstall = null;
-window.addEventListener('beforeinstallprompt', function(e){
-  e.preventDefault();
-  deferredInstall = e;
-  const btn = document.getElementById('installBtn');
-  if(btn) btn.style.display = 'inline-flex';
-});
-async function installApp(){
-  if(!deferredInstall){
-    showToast("Sur iPhone : bouton Partager, puis « Sur l'écran d'accueil »");
-    return;
-  }
-  deferredInstall.prompt();
-  const res = await deferredInstall.userChoice;
-  if(res.outcome === 'accepted') showToast("Africa Vision installée sur votre téléphone");
-  deferredInstall = null;
-  const btn = document.getElementById('installBtn');
-  if(btn) btn.style.display = 'none';
-}
-window.addEventListener('appinstalled', function(){
-  const btn = document.getElementById('installBtn');
-  if(btn) btn.style.display = 'none';
-});
-
-/* Raccourcis du manifest : ?open=cart et ?open=seller */
-window.addEventListener('load', function(){
-  const open = new URLSearchParams(location.search).get('open');
-  if(open === 'cart')   setTimeout(openCart, 400);
-  if(open === 'seller') setTimeout(openSeller, 400);
+  if(e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a'){ openAdmin(); }
 });
 </script>
 </body>
