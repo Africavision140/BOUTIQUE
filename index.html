@@ -1362,7 +1362,7 @@ function genericProductSVG(p){
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
     <rect width="400" height="400" fill="${color}"/>
     ${centerArt}
-    <text x="200" y="360" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#ffffff" opacity="0.65">${p.category.toUpperCase()}</text>
+    <text x="200" y="360" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#ffffff" opacity="0.65">${p.category.toUpperCase().replace(/&/g,'&amp;')}</text>
   </svg>`);
 }
 function productImg(p, idx){
@@ -2644,7 +2644,7 @@ function preorderPayBoxHtml(o){
 /* ===== Commandes partagées (Firebase) =====
    Le client ne peut lire que ses propres commandes ; seul le compte administrateur voit tout
    (voir firestore.rules). Le champ « admin » n'est modifiable que par l'administrateur. */
-const BQ_CLOUD = { projectId:'', apiKey:'' };
+const BQ_CLOUD = { projectId:'boutique-b5a6c', apiKey:'AIzaSyD7gTgjji0eRzyqs-bFqtde6tYg5pN72gI' };
 const bqOn = () => !!(BQ_CLOUD.projectId && BQ_CLOUD.apiKey);
 const bqUrl = () => 'https://firestore.googleapis.com/v1/projects/'+BQ_CLOUD.projectId+'/databases/(default)/documents/boutique_orders';
 const bqFetch = (u,o={}) => fetch(u, {...o, signal:AbortSignal.timeout(15000)});
@@ -2789,6 +2789,38 @@ function bqAdminBar(){
 }
 setInterval(()=>{ if(isAdmin && adminTab==='orders' && document.getElementById('adminDrawer').classList.contains('open')) bqPull(); }, 30000);
 window.addEventListener('online', ()=>bqSyncMine());
+
+/* ===== Photos enregistrées depuis l'administration =====
+   Elles sont dans l'ancienne base (collection boutique_products). Lecture seule : rien n'y est écrit.
+   La base étant ouverte, seules de vraies images encodées sont acceptées. */
+const PHOTOS_URL = 'https://firestore.googleapis.com/v1/projects/africa-vision-3b38f/databases/(default)/documents/boutique_products';
+const PHOTO_OK = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+async function loadSavedPhotos(){
+  let found = bqRead('avm.photos') || {};
+  const apply = () => {
+    let n = 0;
+    products.forEach(p=>{ if(found[p.id]){ p.images = found[p.id]; n++; } });
+    if(n){ renderCategories(); renderProducts(); renderHero(); renderCart(); }
+  };
+  apply();                                   // dernière copie connue, tout de suite
+  try{
+    const fresh = {}; let page = '';
+    do{
+      const r = await fetch(PHOTOS_URL+'?pageSize=100'+(page?'&pageToken='+encodeURIComponent(page):''), {signal:AbortSignal.timeout(60000)});
+      if(!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      (j.documents||[]).forEach(d=>{
+        try{
+          const x = JSON.parse(d.fields.json.stringValue);
+          const imgs = (x.images||[]).filter(i=>typeof i==='string' && (PHOTO_OK.test(i) || Object.prototype.hasOwnProperty.call(IMG,i)));
+          if(imgs.length) fresh[x.id] = imgs;
+        }catch(e){}
+      });
+      page = j.nextPageToken || '';
+    }while(page);
+    found = fresh; bqWrite('avm.photos', found); apply();
+  }catch(e){ console.warn('Photos enregistrées indisponibles', e); }
+}
 
 /* ===== Livraison via LivraPro =====
    Le client envoie sa commande : la course est créée dans la base de LivraPro (mêmes champs que son portail
@@ -3617,7 +3649,7 @@ function closeAll(){
   document.getElementById('pmodal').classList.remove('open');
 }
 
-initData().then(bqRefreshMine);
+initData().then(()=>{ loadSavedPhotos(); bqRefreshMine(); });
 
 /* Accès admin discret — invisible pour les visiteurs : #admin dans l'URL, ou Ctrl+Alt+A */
 if(window.location.hash === '#admin'){ openAdmin(); }
