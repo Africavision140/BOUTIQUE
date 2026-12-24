@@ -2790,36 +2790,61 @@ function bqAdminBar(){
 setInterval(()=>{ if(isAdmin && adminTab==='orders' && document.getElementById('adminDrawer').classList.contains('open')) bqPull(); }, 30000);
 window.addEventListener('online', ()=>bqSyncMine());
 
-/* ===== Photos enregistrées depuis l'administration =====
-   Elles sont dans l'ancienne base (collection boutique_products). Lecture seule : rien n'y est écrit.
-   La base étant ouverte, seules de vraies images encodées sont acceptées. */
-const PHOTOS_URL = 'https://firestore.googleapis.com/v1/projects/africa-vision-3b38f/databases/(default)/documents/boutique_products';
-const PHOTO_OK = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
-async function loadSavedPhotos(){
-  let found = bqRead('avm.photos') || {};
-  const apply = () => {
-    let n = 0;
-    products.forEach(p=>{ if(found[p.id]){ p.images = found[p.id]; n++; } });
-    if(n){ renderCategories(); renderProducts(); renderHero(); renderCart(); }
-  };
-  apply();                                   // dernière copie connue, tout de suite
+/* ===== Catalogue enregistré depuis l'administration =====
+   Produits, prix et photos sont dans l'ancienne base (boutique_products). Lecture seule : rien n'y est écrit.
+   La base étant ouverte, tout texte est nettoyé et seules de vraies images encodées sont acceptées. */
+const OLD_DB = 'https://firestore.googleapis.com/v1/projects/africa-vision-3b38f/databases/(default)/documents/';
+const PHOTO_OK = /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
+const catClean = v =>
+  typeof v==='string' ? v.replace(/</g,'‹').replace(/>/g,'›').replace(/'/g,'’').replace(/"/g,'”').replace(/[`\\]/g,' ').slice(0,3000)
+  : Array.isArray(v) ? v.map(catClean)
+  : v && typeof v==='object' ? Object.fromEntries(Object.entries(v).map(([k,x])=>[k,catClean(x)])) : v;
+const NUMS = ['price','oldPrice','stock','weight','rating','discount'];
+
+function catProduct(doc){
   try{
-    const fresh = {}; let page = '';
-    do{
-      const r = await fetch(PHOTOS_URL+'?pageSize=100'+(page?'&pageToken='+encodeURIComponent(page):''), {signal:AbortSignal.timeout(60000)});
+    const raw = JSON.parse(doc.fields.json.stringValue);
+    if(!/^[A-Za-z0-9_-]{1,60}$/.test(raw.id)) return null;
+    const {images, ...rest} = raw;
+    const x = catClean(rest);
+    NUMS.forEach(k=>{ if(x[k]!=null) x[k] = +x[k] || 0; });
+    x.price = +x.price || 0; x.stock = +x.stock || 0;
+    x.name = x.name || 'Produit'; x.category = x.category || 'Maison';
+    x.images = (Array.isArray(images)?images:[]).filter(i=>typeof i==='string' && (PHOTO_OK.test(i) || Object.prototype.hasOwnProperty.call(IMG,i)));
+    return {p:x, rang: doc.fields.rang ? +doc.fields.rang.integerValue : 1e9};
+  }catch(e){ return null; }
+}
+
+async function loadSavedCatalog(){
+  const seeds = products.slice(), seedById = Object.fromEntries(seeds.map(p=>[p.id,p]));
+  const show = list => {
+    list.forEach(p=>{ const o = seedById[p.id]; if(!p.images.length && o && o.images) p.images = o.images.slice();
+      if(!CATEGORIES.includes(p.category)) CATEGORIES.push(p.category); });
+    products = list; renderCategories(); renderProducts(); renderHero(); renderCart(); updateCartCount();
+  };
+  const cached = bqRead('avm.catalogue'); if(cached && cached.length) show(cached);
+  try{
+    let deleted = [];
+    const d = await fetch(OLD_DB+'boutique_deletedSeeds/valeur', {signal:AbortSignal.timeout(60000)});
+    if(d.ok) deleted = JSON.parse((await d.json()).fields.json.stringValue) || [];
+    else if(d.status!==404) throw new Error(d.status);
+    const found = new Map(); let page = '';
+    do{   // par petits lots : les photos sont lourdes, elles s'affichent au fur et à mesure
+      const r = await fetch(OLD_DB+'boutique_products?pageSize=8'+(page?'&pageToken='+encodeURIComponent(page):''), {signal:AbortSignal.timeout(180000)});
       if(!r.ok) throw new Error(r.status);
       const j = await r.json();
-      (j.documents||[]).forEach(d=>{
-        try{
-          const x = JSON.parse(d.fields.json.stringValue);
-          const imgs = (x.images||[]).filter(i=>typeof i==='string' && (PHOTO_OK.test(i) || Object.prototype.hasOwnProperty.call(IMG,i)));
-          if(imgs.length) fresh[x.id] = imgs;
-        }catch(e){}
-      });
+      (j.documents||[]).map(catProduct).filter(Boolean).forEach(x=>found.set(x.p.id, x));
       page = j.nextPageToken || '';
+      if(page && !cached){
+        const have = new Set(found.keys());
+        show([...found.values()].map(x=>x.p).concat(seeds.filter(p=>!have.has(p.id) && !deleted.includes(p.id))));
+      }
     }while(page);
-    found = fresh; bqWrite('avm.photos', found); apply();
-  }catch(e){ console.warn('Photos enregistrées indisponibles', e); }
+    if(!found.size) return;
+    const list = [...found.values()].sort((a,b)=>a.rang-b.rang).map(x=>x.p)
+      .concat(seeds.filter(p=>!found.has(p.id) && !deleted.includes(p.id)));
+    show(list); bqWrite('avm.catalogue', list);
+  }catch(e){ console.warn('Catalogue enregistré indisponible', e); }
 }
 
 /* ===== Livraison via LivraPro =====
@@ -3649,7 +3674,7 @@ function closeAll(){
   document.getElementById('pmodal').classList.remove('open');
 }
 
-initData().then(()=>{ loadSavedPhotos(); bqRefreshMine(); });
+initData().then(()=>{ loadSavedCatalog(); bqRefreshMine(); });
 
 /* Accès admin discret — invisible pour les visiteurs : #admin dans l'URL, ou Ctrl+Alt+A */
 if(window.location.hash === '#admin'){ openAdmin(); }
