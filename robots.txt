@@ -1,7 +1,4 @@
-# Africa Vision — Marketplace
-# Adresse actuelle : africavision140.github.io/BOUTIQUE/
-
 User-agent: *
 Allow: /
 
-Sitemap: https://africavision140.github.io/BOUTIQUE/sitemap.xml
+Sitemap: https://africa-market.com/sitemap.xml
